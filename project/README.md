@@ -1,44 +1,158 @@
 # FAR-Rank final project
 
-This is Alina and Arman's final-project workspace. Put new implementations,
-experiments, checks, reports, and project results here. Write all project
-content in English.
+Alina and Arman's final-project workspace. All new code, documentation and
+results live here; Session 2 and Session 3 remain unchanged homework archives.
+
+## Layout
 
 ```text
 project/
-├── algorithms/          # models, retrieval, reranking, prompts, and fallback
-├── evaluation/          # metrics, protocol checks, and prediction export
-├── configs/             # data, model, and experiment configurations
-├── scripts/             # preparation, execution, and artifact assembly commands
-├── tests/               # algorithm and evaluation checks
-├── reports/             # project paper and presentation
+├── algorithms/controls.py    # reuse Session 3 pools and BPR
+├── evaluation/official.py    # protocol, cache, evaluation and CSV export
+├── tests/test_official.py    # cache and complete-cohort regression checks
+├── requirements.txt
+├── configs/                 # reserved for later LLM configuration
+├── scripts/                 # reserved for later experiment commands
+├── reports/                 # paper and presentation
 └── results/
-    ├── development/     # development experiment aggregates
-    ├── final/           # official evaluation aggregates and artifacts
-    └── validation/      # official reference-score summary
+    ├── development/         # development experiments only
+    ├── final/               # official aggregate results and run metadata
+    ├── validation/          # instructor's reference-score summary
+    └── local/               # ignored: candidates, caches and user-level CSVs
 ```
 
-`algorithms/`, `evaluation/`, `configs/`, `scripts/`, and `tests/` are prepared
-for future work. The final pipeline has not yet been moved into them.
-The existing `session2-ranker/` and `session3-retrieval/` directories remain
-homework archives; their implementations and saved results are available for
-deliberate reuse in the project later.
+Personal planning notes under `reports/planning/` and user-level artifacts stay
+local. The implementation uses two Python modules and the existing archive
+modules, rather than copying the algorithms into another implementation.
 
-`reports/` will contain the paper and presentation. Working notes under
-`reports/planning/` stay local and are excluded from Git.
+## Official protocol and paths
 
-The instructor's reference scores and evaluation settings are documented in
-[results/validation/README.md](results/validation/README.md). Raw validation
-and implementation-audit logs stay local and are excluded from Git.
+Use the instructor's **FAR_Trans_GSB_FKN_Final_433_v2** package and the original
+FAR-Trans dataset. Paths are explicit command-line arguments; no temporary
+course-repository symlink or machine-specific directory is required. For the
+commands below, place the extracted folders beside the repository:
 
-Use a separate `results/development/<run-id>/` or `results/final/<run-id>/`
-directory for each new run. Save aggregate metrics and metadata there:
-configuration, data source/protocol, commit, model and revision, and runtime.
-Keep development and official results separate. There are currently no new
-final-project results in these directories.
+```text
+workspace/
+├── far-rank/
+├── FAR-Trans/
+└── FAR_Trans_GSB_FKN_Final_433_v2/
+    ├── protocol.json
+    ├── users.txt
+    ├── fkn_final_evaluate.py
+    ├── far_trans_starter/starter.py
+    └── far_trans_llm_baselines/
+```
 
-Pass the dataset and model through configuration or command-line arguments;
-do not hardcode machine-specific absolute paths into algorithms. Large caches,
-raw responses, and artifacts containing user-level rows can be stored in
-`results/local/`, which is excluded from Git. The final `predictions.csv` also
-remains a local submission artifact.
+Run commands from the repository root. You can supply other relative locations
+through `--data-dir` and `--package-dir`. Directory paths are not written into
+published metadata. The pipeline reads the official protocol and verifies its
+SHA-256, the exact user-list checksum and all four dataset checksums.
+
+- All **433 IDs**, in the supplied order; no sampling or `max-users` option.
+- Inputs strictly before **2021-09-01**.
+- Evaluation **[2021-09-01, 2021-10-31)**, 60 days.
+- **785 eligible assets**, repeats allowed, 10 unique recommendations per user.
+- Exact duplicate transactions and reconstructed initial positions excluded by
+  the provided loader. BPR uses unique pre-cutoff user-item pairs, so exact
+  duplicate transactions cannot change its training pairs.
+- Generation loads a zero-day target horizon. Future purchase labels are loaded
+  only after predictions have been saved and validated.
+
+## Reproduce the controls
+
+Python 3.11+ and NumPy are sufficient; no LLM weights are required. The recorded
+run environment is included in the aggregate JSON. Create an environment:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r project/requirements.txt
+```
+
+Generate all five existing pools and their initial/BPR controls, and recompute
+all four classical baselines:
+
+```bash
+PYTHONHASHSEED=42 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+.venv/bin/python -m project.evaluation.official \
+  --package-dir ../FAR_Trans_GSB_FKN_Final_433_v2 \
+  --data-dir ../FAR-Trans \
+  --run-dir project/results/local/controls-433 \
+  --summary project/results/final/controls-433/metrics.json
+```
+
+The five pools are `cbf`, `pop`, `own_then_cbf`, `own_then_pop` and
+`own_freq_then_pop`. Each contains **50 ordered candidates**. Their definitions
+and tie rules are imported from Arman's
+[`pools.py`](../session3-retrieval/pools.py); the two recency-seeded pools retain
+its descending-ISIN tie rule for same-day purchases. This differs from the
+instructor's ascending-ISIN rule for `latest_buy`, which is computed separately.
+
+`initial_order_first10` takes the exact first ten saved candidates.
+[`mf.py`](../session3-retrieval/mf.py) trains BPR **once** on all eligible
+pre-cutoff user-item pairs, then reranks each pool with that same model.
+Defaults are unchanged: 32 factors, 10 epochs, learning rate 0.05,
+regularization 0.01 and seed 42. A user absent from BPR training keeps the
+pool's initial top ten; the actual count is recorded per pool.
+
+These controls extend the existing development experiments to the official
+protocol. The official scores must not be used to tune parameters or select
+new variants. No LLM is run by this command.
+
+## Cache and evaluation guarantees
+
+A complete run produces local `pools.json`, `predictions.csv` (14 methods) and
+`manifest.json`. Repeating the command validates and reuses the saved
+predictions, then evaluates them again; it does not retrain BPR.
+
+Reuse requires identical protocol, data hashes, candidate budget, BPR settings,
+source-file hashes, Python/NumPy versions and recorded runtime settings. The
+manifest also binds the exact candidate order and prediction files by SHA-256.
+A changed, incomplete or corrupted run is rejected; use a new empty run
+directory instead. An interrupted writer is not silently resumed.
+
+Every expected method must cover exactly the official user set. The supplied
+CSV parser checks ranks 1–10, uniqueness and asset eligibility. Pool methods
+also must stay inside their saved candidates, and the initial control must
+preserve their order. Missing users are errors, never a smaller denominator.
+The primary nDCG@10 mean always includes all 433 users.
+
+The cache/settings validation follows the stronger approach already used in
+Session 2's `run_zero_shot.py`; the Session 3 cache keyed only by user ID is
+not reused. These guarantees currently cover the controls pipeline. A future
+LLM runner must additionally bind model revision, prompt and generation
+settings to its own cache.
+
+## Export one method
+
+The multi-method local CSV is for comparison, not submission. After the team
+has selected a method from development evidence, repeat the run command with
+`--export-method '<pool>/initial_order_first10'` or another supported method.
+This writes `project/results/local/controls-433/submission/predictions.csv`
+with one method, the header `method,user_id,rank,ISIN` and **4,330 data rows**.
+Validate that exact file with the instructor's standalone command:
+
+```bash
+.venv/bin/python ../FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py \
+  --data-dir ../FAR-Trans \
+  --predictions project/results/local/controls-433/submission/predictions.csv
+```
+
+## Checks
+
+```bash
+FAR_TRANS_PACKAGE=../FAR_Trans_GSB_FKN_Final_433_v2 PYTHONHASHSEED=42 \
+.venv/bin/python -m unittest discover -s project/tests -v
+```
+
+Set `FAR_TRANS_PACKAGE` to run the CSV checks against the real official parser;
+without it, those integration checks are explicitly skipped. Tests cover cache
+identity and corruption, missing users/methods, duplicate ranks/assets,
+candidate membership, initial ordering and generation without future labels.
+
+## Official results
+
+Aggregate results and source hashes will be saved in
+[`results/final/controls-433/metrics.json`](results/final/controls-433/metrics.json).
+The instructor's six supplied reference scores are listed separately in
+[results/validation/README.md](results/validation/README.md).
