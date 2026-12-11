@@ -1,0 +1,1199 @@
+{
+  "complete": true,
+  "settings": {
+    "python": "3.13.11",
+    "architecture": "arm64",
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2",
+    "transformers": "5.24.1",
+    "numpy": "2.4.2",
+    "device": "Apple Metal",
+    "batch_size": 16,
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "thinking": false,
+    "seed": 42,
+    "python_hash_seed": "42",
+    "generator_source_sha256": "8bf3d894513cbf43f59f8f6efe7909d20418c24c5f235ec7ce18a6a2e81b04dd",
+    "max_new_tokens": {
+      "encoder": 160,
+      "session2_ranker": 128,
+      "provided_ranker": 512
+    }
+  },
+  "protocol_hash": "2a04648d0380afd8ffd07799017e1bcc2465dbc6b3a1706eea88ade0df16189e",
+  "cutoff": "2021-06-01",
+  "end_exclusive": "2021-07-01",
+  "eligible_assets": 767,
+  "candidate_count": 50,
+  "data_sha256": {
+    "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+    "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+    "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+    "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+  },
+  "excluded_rows": {
+    "reconstructed_initial_position_rows": 38019
+  },
+  "users": 300,
+  "users_with_truth": 38,
+  "sparse_users": 165,
+  "sparse_users_with_truth": 5,
+  "preparation_seconds": 33.77133279299596,
+  "bpr_training_seconds": 14.114923040993745,
+  "pools": {
+    "popularity": {
+      "metrics": {
+        "initial": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.027599958626210373,
+          "ndcg_at_10_nonempty": 0.217894410206924
+        },
+        "bpr_mf": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.03226593904344723,
+          "ndcg_at_10_nonempty": 0.25473109771142555
+        },
+        "repeat_first": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.0361120919780843,
+          "ndcg_at_10_nonempty": 0.2850954629848761
+        },
+        "session2_llm": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.02584102720606898,
+          "ndcg_at_10_nonempty": 0.2040081095215972
+        },
+        "oracle": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.09977085699734291,
+          "ndcg_at_10_nonempty": 0.7876646605053387
+        }
+      },
+      "coverage": {
+        "relevant_pairs": 98,
+        "reachable_pairs": 72,
+        "labelled_users_with_no_reachable_pair": 6
+      },
+      "valid_llm_outputs": 229,
+      "fallback_reasons": {
+        "expected exactly ten aliases": 47,
+        "invalid alias": 21,
+        "duplicate alias": 3
+      },
+      "valid_output_cohort": {
+        "initial": {
+          "users": 229,
+          "nonempty_truth_users": 27,
+          "empty_truth_users": 202,
+          "ndcg_at_10": 0.027981455461675298,
+          "ndcg_at_10_nonempty": 0.2373241963230979
+        },
+        "bpr_mf": {
+          "users": 229,
+          "nonempty_truth_users": 27,
+          "empty_truth_users": 202,
+          "ndcg_at_10": 0.032308179255966914,
+          "ndcg_at_10_nonempty": 0.2740212240598675
+        },
+        "repeat_first": {
+          "users": 229,
+          "nonempty_truth_users": 27,
+          "empty_truth_users": 202,
+          "ndcg_at_10": 0.03520951539135753,
+          "ndcg_at_10_nonempty": 0.2986288527637361
+        },
+        "session2_llm": {
+          "users": 229,
+          "nonempty_truth_users": 27,
+          "empty_truth_users": 202,
+          "ndcg_at_10": 0.023891264185165708,
+          "ndcg_at_10_nonempty": 0.2026333147556647
+        },
+        "oracle": {
+          "users": 229,
+          "nonempty_truth_users": 27,
+          "empty_truth_users": 202,
+          "ndcg_at_10": 0.09298940899768575,
+          "ndcg_at_10_nonempty": 0.7886879503877792
+        }
+      },
+      "candidate_order_sha256": "5ac540e533c71faca9febc95660339af2f96f6a5ea73fc36871e302594783a7b",
+      "sparse_cohort": {
+        "initial": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.003823816688311864,
+          "ndcg_at_10_nonempty": 0.1261859507142915
+        },
+        "bpr_mf": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008670767018626626,
+          "ndcg_at_10_nonempty": 0.28613531161467864
+        },
+        "repeat_first": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008670767018626626,
+          "ndcg_at_10_nonempty": 0.28613531161467864
+        },
+        "session2_llm": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.006060606060606061,
+          "ndcg_at_10_nonempty": 0.2
+        },
+        "oracle": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.015837255713730052,
+          "ndcg_at_10_nonempty": 0.5226294385530916
+        }
+      }
+    },
+    "cbf": {
+      "metrics": {
+        "initial": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.03514796361047374,
+          "ndcg_at_10_nonempty": 0.27748392324058213
+        },
+        "bpr_mf": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.036871021726438545,
+          "ndcg_at_10_nonempty": 0.29108701362977796
+        },
+        "repeat_first": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.03883925380778988,
+          "ndcg_at_10_nonempty": 0.3066256879562359
+        },
+        "session2_llm": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.02818371109123996,
+          "ndcg_at_10_nonempty": 0.22250298229926285
+        },
+        "oracle": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.05628145478261115,
+          "ndcg_at_10_nonempty": 0.44432727459956173
+        }
+      },
+      "coverage": {
+        "relevant_pairs": 98,
+        "reachable_pairs": 26,
+        "labelled_users_with_no_reachable_pair": 17
+      },
+      "valid_llm_outputs": 257,
+      "fallback_reasons": {
+        "expected exactly ten aliases": 40,
+        "duplicate alias": 3
+      },
+      "valid_output_cohort": {
+        "initial": {
+          "users": 257,
+          "nonempty_truth_users": 31,
+          "empty_truth_users": 226,
+          "ndcg_at_10": 0.03519217542078647,
+          "ndcg_at_10_nonempty": 0.29175448655297165
+        },
+        "bpr_mf": {
+          "users": 257,
+          "nonempty_truth_users": 31,
+          "empty_truth_users": 226,
+          "ndcg_at_10": 0.03764378875757596,
+          "ndcg_at_10_nonempty": 0.3120791519579684
+        },
+        "repeat_first": {
+          "users": 257,
+          "nonempty_truth_users": 31,
+          "empty_truth_users": 226,
+          "ndcg_at_10": 0.03950107448380142,
+          "ndcg_at_10_nonempty": 0.3274766497528053
+        },
+        "session2_llm": {
+          "users": 257,
+          "nonempty_truth_users": 31,
+          "empty_truth_users": 226,
+          "ndcg_at_10": 0.027502959222324694,
+          "ndcg_at_10_nonempty": 0.2280084038754015
+        },
+        "oracle": {
+          "users": 257,
+          "nonempty_truth_users": 31,
+          "empty_truth_users": 226,
+          "ndcg_at_10": 0.057916095076978,
+          "ndcg_at_10_nonempty": 0.48014311079946276
+        }
+      },
+      "candidate_order_sha256": "adf153fe7b57d7d2399a88db42726d6b4c67a05a6a3b1cf81690fcb94a399e08",
+      "sparse_cohort": {
+        "initial": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.015945028809523986,
+          "ndcg_at_10_nonempty": 0.5261859507142915
+        },
+        "bpr_mf": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.014045632517017785,
+          "ndcg_at_10_nonempty": 0.4635058730615869
+        },
+        "repeat_first": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.01552488673724152,
+          "ndcg_at_10_nonempty": 0.5123212623289701
+        },
+        "session2_llm": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.013708239437229788,
+          "ndcg_at_10_nonempty": 0.452371901428583
+        },
+        "oracle": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.024242424242424242,
+          "ndcg_at_10_nonempty": 0.8
+        }
+      }
+    },
+    "latest_buy": {
+      "metrics": {
+        "initial": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.04976721613650166,
+          "ndcg_at_10_nonempty": 0.3928990747618552
+        },
+        "bpr_mf": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.035599272376780566,
+          "ndcg_at_10_nonempty": 0.28104688718510973
+        },
+        "repeat_first": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.04227654927938304,
+          "ndcg_at_10_nonempty": 0.333762231153024
+        },
+        "session2_llm": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.03423480748333066,
+          "ndcg_at_10_nonempty": 0.2702747959210315
+        },
+        "oracle": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.112613334930207,
+          "ndcg_at_10_nonempty": 0.8890526441858447
+        }
+      },
+      "coverage": {
+        "relevant_pairs": 98,
+        "reachable_pairs": 81,
+        "labelled_users_with_no_reachable_pair": 2
+      },
+      "valid_llm_outputs": 233,
+      "fallback_reasons": {
+        "expected exactly ten aliases": 42,
+        "invalid alias": 22,
+        "duplicate alias": 3
+      },
+      "valid_output_cohort": {
+        "initial": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.05144539680287491,
+          "ndcg_at_10_nonempty": 0.39955924850232843
+        },
+        "bpr_mf": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.03808061771437245,
+          "ndcg_at_10_nonempty": 0.2957594642482927
+        },
+        "repeat_first": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.04504125265639104,
+          "ndcg_at_10_nonempty": 0.3498203956313038
+        },
+        "session2_llm": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.03632379596314939,
+          "ndcg_at_10_nonempty": 0.2821148153137936
+        },
+        "oracle": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.11423908504844849,
+          "ndcg_at_10_nonempty": 0.8872568938762833
+        }
+      },
+      "candidate_order_sha256": "ceb412e399bd3514873e0d51124a37e83158b7200360e75d2719842cc03d529b",
+      "sparse_cohort": {
+        "initial": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.015151515151515152,
+          "ndcg_at_10_nonempty": 0.5
+        },
+        "bpr_mf": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008670767018626626,
+          "ndcg_at_10_nonempty": 0.28613531161467864
+        },
+        "repeat_first": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.012494583706938489,
+          "ndcg_at_10_nonempty": 0.41232126232897015
+        },
+        "session2_llm": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008405168528694192,
+          "ndcg_at_10_nonempty": 0.2773705614469083
+        },
+        "oracle": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.02189786177433611,
+          "ndcg_at_10_nonempty": 0.7226294385530917
+        }
+      }
+    },
+    "latest_buy_or_sell": {
+      "metrics": {
+        "initial": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.0519909376527051,
+          "ndcg_at_10_nonempty": 0.4104547709424087
+        },
+        "bpr_mf": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.035599272376780566,
+          "ndcg_at_10_nonempty": 0.28104688718510973
+        },
+        "repeat_first": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.04227654927938304,
+          "ndcg_at_10_nonempty": 0.333762231153024
+        },
+        "session2_llm": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.033212194767139526,
+          "ndcg_at_10_nonempty": 0.262201537635312
+        },
+        "oracle": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.11594666826354033,
+          "ndcg_at_10_nonempty": 0.915368433659529
+        }
+      },
+      "coverage": {
+        "relevant_pairs": 98,
+        "reachable_pairs": 82,
+        "labelled_users_with_no_reachable_pair": 1
+      },
+      "valid_llm_outputs": 233,
+      "fallback_reasons": {
+        "expected exactly ten aliases": 42,
+        "invalid alias": 22,
+        "duplicate alias": 3
+      },
+      "valid_output_cohort": {
+        "initial": {
+          "users": 233,
+          "nonempty_truth_users": 29,
+          "empty_truth_users": 204,
+          "ndcg_at_10": 0.051341616168202965,
+          "ndcg_at_10_nonempty": 0.412503329903148
+        },
+        "bpr_mf": {
+          "users": 233,
+          "nonempty_truth_users": 29,
+          "empty_truth_users": 204,
+          "ndcg_at_10": 0.036764851206292075,
+          "ndcg_at_10_nonempty": 0.2953865631402087
+        },
+        "repeat_first": {
+          "users": 233,
+          "nonempty_truth_users": 29,
+          "empty_truth_users": 204,
+          "ndcg_at_10": 0.04240971964023028,
+          "ndcg_at_10_nonempty": 0.3407401612473674
+        },
+        "session2_llm": {
+          "users": 233,
+          "nonempty_truth_users": 29,
+          "empty_truth_users": 204,
+          "ndcg_at_10": 0.0336913607217757,
+          "ndcg_at_10_nonempty": 0.2706926568335772
+        },
+        "oracle": {
+          "users": 233,
+          "nonempty_truth_users": 29,
+          "empty_truth_users": 204,
+          "ndcg_at_10": 0.11232125873947056,
+          "ndcg_at_10_nonempty": 0.9024432167688496
+        }
+      },
+      "candidate_order_sha256": "d6398d94807640a41f37c01713d61406f6ba5bf3ce7486470bdd58d60e2acec7",
+      "sparse_cohort": {
+        "initial": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.014465774589300252,
+          "ndcg_at_10_nonempty": 0.4773705614469083
+        },
+        "bpr_mf": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008670767018626626,
+          "ndcg_at_10_nonempty": 0.28613531161467864
+        },
+        "repeat_first": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.012494583706938489,
+          "ndcg_at_10_nonempty": 0.41232126232897015
+        },
+        "session2_llm": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008405168528694192,
+          "ndcg_at_10_nonempty": 0.2773705614469083
+        },
+        "oracle": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.02189786177433611,
+          "ndcg_at_10_nonempty": 0.7226294385530917
+        }
+      }
+    },
+    "own_freq_then_pop": {
+      "metrics": {
+        "initial": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.05086486433247732,
+          "ndcg_at_10_nonempty": 0.4015647184142946
+        },
+        "bpr_mf": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.035599272376780566,
+          "ndcg_at_10_nonempty": 0.28104688718510973
+        },
+        "repeat_first": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.04227654927938304,
+          "ndcg_at_10_nonempty": 0.333762231153024
+        },
+        "session2_llm": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.03423480748333066,
+          "ndcg_at_10_nonempty": 0.2702747959210315
+        },
+        "oracle": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.112613334930207,
+          "ndcg_at_10_nonempty": 0.8890526441858447
+        }
+      },
+      "coverage": {
+        "relevant_pairs": 98,
+        "reachable_pairs": 81,
+        "labelled_users_with_no_reachable_pair": 2
+      },
+      "valid_llm_outputs": 233,
+      "fallback_reasons": {
+        "expected exactly ten aliases": 42,
+        "invalid alias": 22,
+        "duplicate alias": 3
+      },
+      "valid_output_cohort": {
+        "initial": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.05498314186502287,
+          "ndcg_at_10_nonempty": 0.42703573515167764
+        },
+        "bpr_mf": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.03808061771437245,
+          "ndcg_at_10_nonempty": 0.2957594642482927
+        },
+        "repeat_first": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.04504125265639104,
+          "ndcg_at_10_nonempty": 0.3498203956313038
+        },
+        "session2_llm": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.03632379596314939,
+          "ndcg_at_10_nonempty": 0.2821148153137936
+        },
+        "oracle": {
+          "users": 233,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 203,
+          "ndcg_at_10": 0.11423908504844849,
+          "ndcg_at_10_nonempty": 0.8872568938762833
+        }
+      },
+      "candidate_order_sha256": "612f1ad26776d9ca110b8050b30bd4d92eb9b84f8a09818172573e1cfb550b09",
+      "sparse_cohort": {
+        "initial": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.015151515151515152,
+          "ndcg_at_10_nonempty": 0.5
+        },
+        "bpr_mf": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008670767018626626,
+          "ndcg_at_10_nonempty": 0.28613531161467864
+        },
+        "repeat_first": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.012494583706938489,
+          "ndcg_at_10_nonempty": 0.41232126232897015
+        },
+        "session2_llm": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.008405168528694192,
+          "ndcg_at_10_nonempty": 0.2773705614469083
+        },
+        "oracle": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.02189786177433611,
+          "ndcg_at_10_nonempty": 0.7226294385530917
+        }
+      }
+    },
+    "original_text_cbf": {
+      "metrics": {
+        "initial": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.044312994697104265,
+          "ndcg_at_10_nonempty": 0.34983943181924415
+        },
+        "bpr_mf": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.03940867663654174,
+          "ndcg_at_10_nonempty": 0.311121131341119
+        },
+        "repeat_first": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.04459162246051959,
+          "ndcg_at_10_nonempty": 0.35203912468831255
+        },
+        "session2_llm": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.029473933702674603,
+          "ndcg_at_10_nonempty": 0.2326889502842732
+        },
+        "oracle": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.09031025362962573,
+          "ndcg_at_10_nonempty": 0.7129756865496768
+        }
+      },
+      "coverage": {
+        "relevant_pairs": 98,
+        "reachable_pairs": 60,
+        "labelled_users_with_no_reachable_pair": 7
+      },
+      "valid_llm_outputs": 245,
+      "fallback_reasons": {
+        "expected exactly ten aliases": 39,
+        "invalid alias": 12,
+        "duplicate alias": 3,
+        "alias outside candidate set": 1
+      },
+      "valid_output_cohort": {
+        "initial": {
+          "users": 245,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 215,
+          "ndcg_at_10": 0.042166502157350516,
+          "ndcg_at_10_nonempty": 0.34435976761836257
+        },
+        "bpr_mf": {
+          "users": 245,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 215,
+          "ndcg_at_10": 0.04188251562784388,
+          "ndcg_at_10_nonempty": 0.3420405442940584
+        },
+        "repeat_first": {
+          "users": 245,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 215,
+          "ndcg_at_10": 0.04568162087479364,
+          "ndcg_at_10_nonempty": 0.37306657047748143
+        },
+        "session2_llm": {
+          "users": 245,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 215,
+          "ndcg_at_10": 0.029717524280251473,
+          "ndcg_at_10_nonempty": 0.24269311495538703
+        },
+        "oracle": {
+          "users": 245,
+          "nonempty_truth_users": 30,
+          "empty_truth_users": 215,
+          "ndcg_at_10": 0.0885892156368229,
+          "ndcg_at_10_nonempty": 0.723478594367387
+        }
+      },
+      "candidate_order_sha256": "27b191ed2d8c3ea56f8b81cc0859e4a8747ccb1949a41a29ee52692f4a1081f3",
+      "sparse_cohort": {
+        "initial": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.015945028809523986,
+          "ndcg_at_10_nonempty": 0.5261859507142915
+        },
+        "bpr_mf": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.011701070048929655,
+          "ndcg_at_10_nonempty": 0.3861353116146786
+        },
+        "repeat_first": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.01552488673724152,
+          "ndcg_at_10_nonempty": 0.5123212623289701
+        },
+        "session2_llm": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.00909090909090909,
+          "ndcg_at_10_nonempty": 0.3
+        },
+        "oracle": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.024242424242424242,
+          "ndcg_at_10_nonempty": 0.8
+        }
+      }
+    },
+    "llm_encoder": {
+      "metrics": {
+        "initial": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.045321597624268704,
+          "ndcg_at_10_nonempty": 0.35780208650738454
+        },
+        "bpr_mf": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.038768250033482256,
+          "ndcg_at_10_nonempty": 0.306065131843281
+        },
+        "repeat_first": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.04461921201876367,
+          "ndcg_at_10_nonempty": 0.3522569369902395
+        },
+        "session2_llm": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.033722583437456884,
+          "ndcg_at_10_nonempty": 0.26623092187465963
+        },
+        "oracle": {
+          "users": 300,
+          "nonempty_truth_users": 38,
+          "empty_truth_users": 262,
+          "ndcg_at_10": 0.08948924566715663,
+          "ndcg_at_10_nonempty": 0.7064940447407103
+        }
+      },
+      "coverage": {
+        "relevant_pairs": 98,
+        "reachable_pairs": 59,
+        "labelled_users_with_no_reachable_pair": 7
+      },
+      "valid_llm_outputs": 249,
+      "fallback_reasons": {
+        "invalid alias": 7,
+        "expected exactly ten aliases": 39,
+        "duplicate alias": 5
+      },
+      "valid_output_cohort": {
+        "initial": {
+          "users": 249,
+          "nonempty_truth_users": 33,
+          "empty_truth_users": 216,
+          "ndcg_at_10": 0.046359186467685054,
+          "ndcg_at_10_nonempty": 0.34980113425616904
+        },
+        "bpr_mf": {
+          "users": 249,
+          "nonempty_truth_users": 33,
+          "empty_truth_users": 216,
+          "ndcg_at_10": 0.04192174753275079,
+          "ndcg_at_10_nonempty": 0.31631864047439234
+        },
+        "repeat_first": {
+          "users": 249,
+          "nonempty_truth_users": 33,
+          "empty_truth_users": 216,
+          "ndcg_at_10": 0.04677134369489162,
+          "ndcg_at_10_nonempty": 0.3529110478796368
+        },
+        "session2_llm": {
+          "users": 249,
+          "nonempty_truth_users": 33,
+          "empty_truth_users": 216,
+          "ndcg_at_10": 0.03584263115199733,
+          "ndcg_at_10_nonempty": 0.27044894414688897
+        },
+        "oracle": {
+          "users": 249,
+          "nonempty_truth_users": 33,
+          "empty_truth_users": 216,
+          "ndcg_at_10": 0.09577017550259835,
+          "ndcg_at_10_nonempty": 0.7226295060650603
+        }
+      },
+      "candidate_order_sha256": "53daedbeac7182a41e3a5dfddf6b837f0029506b5e43c9dbc1731f32eed803fb",
+      "sparse_cohort": {
+        "initial": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.015945028809523986,
+          "ndcg_at_10_nonempty": 0.5261859507142915
+        },
+        "bpr_mf": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.011701070048929655,
+          "ndcg_at_10_nonempty": 0.3861353116146786
+        },
+        "repeat_first": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.01552488673724152,
+          "ndcg_at_10_nonempty": 0.5123212623289701
+        },
+        "session2_llm": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.013708239437229788,
+          "ndcg_at_10_nonempty": 0.452371901428583
+        },
+        "oracle": {
+          "users": 165,
+          "nonempty_truth_users": 5,
+          "empty_truth_users": 160,
+          "ndcg_at_10": 0.024242424242424242,
+          "ndcg_at_10_nonempty": 0.8
+        }
+      }
+    }
+  },
+  "encoder": {
+    "assets": 767,
+    "invalid": {},
+    "paraphrases_changed": 387
+  },
+  "common_valid_output_users": 187,
+  "common_valid_output_cohort": {
+    "popularity": {
+      "initial": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.030111544569696287,
+        "ndcg_at_10_nonempty": 0.2815429417266603
+      },
+      "bpr_mf": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.030536258572158165,
+        "ndcg_at_10_nonempty": 0.2855140176496788
+      },
+      "repeat_first": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.032187996116481404,
+        "ndcg_at_10_nonempty": 0.3009577636891011
+      },
+      "session2_llm": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.01973015587030381,
+        "ndcg_at_10_nonempty": 0.18447695738734063
+      },
+      "oracle": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.08324729848213645,
+        "ndcg_at_10_nonempty": 0.7783622408079758
+      }
+    },
+    "cbf": {
+      "initial": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.03918172088062916,
+        "ndcg_at_10_nonempty": 0.3663490902338827
+      },
+      "bpr_mf": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.043081313328805985,
+        "ndcg_at_10_nonempty": 0.40281027962433597
+      },
+      "repeat_first": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.04535227615611914,
+        "ndcg_at_10_nonempty": 0.42404378205971394
+      },
+      "session2_llm": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.03473285718027879,
+        "ndcg_at_10_nonempty": 0.32475221463560666
+      },
+      "oracle": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.06676565937003896,
+        "ndcg_at_10_nonempty": 0.6242589151098643
+      }
+    },
+    "latest_buy": {
+      "initial": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.04975327669789684,
+        "ndcg_at_10_nonempty": 0.46519313712533544
+      },
+      "bpr_mf": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.035883852155045866,
+        "ndcg_at_10_nonempty": 0.3355140176496788
+      },
+      "repeat_first": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.04090954560082075,
+        "ndcg_at_10_nonempty": 0.382504251367674
+      },
+      "session2_llm": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.030338058314550116,
+        "ndcg_at_10_nonempty": 0.28366084524104357
+      },
+      "oracle": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.09656954282486144,
+        "ndcg_at_10_nonempty": 0.9029252254124545
+      }
+    },
+    "latest_buy_or_sell": {
+      "initial": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.0485825084934595,
+        "ndcg_at_10_nonempty": 0.4542464544138463
+      },
+      "bpr_mf": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.035883852155045866,
+        "ndcg_at_10_nonempty": 0.3355140176496788
+      },
+      "repeat_first": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.04090954560082075,
+        "ndcg_at_10_nonempty": 0.382504251367674
+      },
+      "session2_llm": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.02805145340782907,
+        "ndcg_at_10_nonempty": 0.2622810893632018
+      },
+      "oracle": {
+        "users": 187,
+        "nonempty_truth_users": 20,
+        "empty_truth_users": 167,
+        "ndcg_at_10": 0.09656954282486144,
+        "ndcg_at_10_nonempty": 0.9029252254124545
+      }
+    }
+  },
+  "provided_ranker": {
+    "metrics": {
+      "provided_llm": {
+        "users": 300,
+        "nonempty_truth_users": 38,
+        "empty_truth_users": 262,
+        "ndcg_at_10": 0.03397113718066892,
+        "ndcg_at_10_nonempty": 0.26819318826843885
+      },
+      "repair_and_complete": {
+        "users": 300,
+        "nonempty_truth_users": 38,
+        "empty_truth_users": 262,
+        "ndcg_at_10": 0.03597917036290292,
+        "ndcg_at_10_nonempty": 0.28404608181239144
+      },
+      "initial": {
+        "users": 300,
+        "nonempty_truth_users": 38,
+        "empty_truth_users": 262,
+        "ndcg_at_10": 0.03514796361047374,
+        "ndcg_at_10_nonempty": 0.27748392324058213
+      },
+      "oracle": {
+        "users": 300,
+        "nonempty_truth_users": 38,
+        "empty_truth_users": 262,
+        "ndcg_at_10": 0.05628145478261115,
+        "ndcg_at_10_nonempty": 0.44432727459956173
+      }
+    },
+    "coverage": {
+      "relevant_pairs": 98,
+      "reachable_pairs": 26,
+      "labelled_users_with_no_reachable_pair": 17
+    },
+    "valid_llm_outputs": 239,
+    "fallback_reasons": {
+      "ISIN outside candidate set": 48,
+      "Duplicate ISINs": 8,
+      "prompt exceeds the 8192-token budget": 3,
+      "Expected exactly ten string ISINs": 2
+    },
+    "valid_output_cohort": {
+      "provided_llm": {
+        "users": 239,
+        "nonempty_truth_users": 16,
+        "empty_truth_users": 223,
+        "ndcg_at_10": 0.02631863503248753,
+        "ndcg_at_10_nonempty": 0.3931346107977825
+      },
+      "repair_and_complete": {
+        "users": 239,
+        "nonempty_truth_users": 16,
+        "empty_truth_users": 223,
+        "ndcg_at_10": 0.02631863503248753,
+        "ndcg_at_10_nonempty": 0.3931346107977825
+      },
+      "initial": {
+        "users": 239,
+        "nonempty_truth_users": 16,
+        "empty_truth_users": 223,
+        "ndcg_at_10": 0.027795823019690226,
+        "ndcg_at_10_nonempty": 0.41520010635662274
+      },
+      "oracle": {
+        "users": 239,
+        "nonempty_truth_users": 16,
+        "empty_truth_users": 223,
+        "ndcg_at_10": 0.04031999794538366,
+        "ndcg_at_10_nonempty": 0.6022799693091684
+      }
+    },
+    "batch_size": 4
+  },
+  "worked_example": {
+    "cohort": "first labelled sparse user in the fixed D300 order",
+    "pool": "cbf",
+    "relevant_count": 1,
+    "hit_ranks": {
+      "initial": [],
+      "bpr_mf": [
+        4
+      ],
+      "repeat_first": [
+        4
+      ],
+      "session2_llm": [
+        2
+      ],
+      "oracle": [
+        1
+      ],
+      "provided_llm": [],
+      "repair_and_complete": []
+    },
+    "ideal_dcg": 1.0,
+    "verified_ndcg_at_10": {
+      "initial": 0.0,
+      "bpr_mf": 0.43067655807339306,
+      "repeat_first": 0.43067655807339306,
+      "session2_llm": 0.6309297535714575,
+      "oracle": 1.0,
+      "provided_llm": 0.0,
+      "repair_and_complete": 0.0
+    }
+  },
+  "generation_seconds": {
+    "session2_ranker": 2394.985798002046,
+    "encoder": 183.24734383210307,
+    "provided_ranker": 2346.6154731650604
+  },
+  "cache_hits": {
+    "session2_ranker": 1235,
+    "encoder": 767,
+    "provided_ranker": 114
+  },
+  "model_load_seconds": 2.477551999996649,
+  "wall_seconds": 3460.4877413339855
+}
