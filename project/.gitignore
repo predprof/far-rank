@@ -1,0 +1,10 @@
+# Local experiment artifacts; aggregate metrics and manifests may be versioned.
+results/local/
+results/**/predictions.csv
+
+# Personal planning notes stay local.
+/reports/planning/
+
+# Keep validation logs local; publish the reference-score summary only.
+/results/validation/*
+!/results/validation/README.md
