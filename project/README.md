@@ -141,18 +141,69 @@ Validate that exact file with the instructor's standalone command:
 ## Checks
 
 ```bash
-FAR_TRANS_PACKAGE=../FAR_Trans_GSB_FKN_Final_433_v2 PYTHONHASHSEED=42 \
+FAR_TRANS_PACKAGE=../FAR_Trans_GSB_FKN_Final_433_v2 \
+FAR_TRANS_DATA=../FAR-Trans PYTHONHASHSEED=42 \
 .venv/bin/python -m unittest discover -s project/tests -v
 ```
 
 Set `FAR_TRANS_PACKAGE` to run the CSV checks against the real official parser;
-without it, those integration checks are explicitly skipped. Tests cover cache
+without it, those integration checks are explicitly skipped. `FAR_TRANS_DATA`
+enables checks on the saved run, including a fresh rerun and standalone
+official evaluation of every method. Tests cover cache
 identity and corruption, missing users/methods, duplicate ranks/assets,
 candidate membership, initial ordering and generation without future labels.
 
 ## Official results
 
-Aggregate results and source hashes will be saved in
+Computed on **12 December 2026**, using implementation commit
+`8877af521f0a75032df741728a5ee3c26e41a152`. Full-precision aggregate results,
+configuration, data and source hashes are saved in
 [`results/final/controls-433/metrics.json`](results/final/controls-433/metrics.json).
+The environment was Python **3.13.11**, NumPy **2.4.2**, Darwin/arm64,
+`PYTHONHASHSEED=42`, with OpenBLAS/OMP thread limits set to 1.
+
+Each cell below is mean nDCG@10 over the same **433 users**; displayed values
+are rounded to six decimal places. Every user has nonempty official truth.
+
+| Candidate pool (50 assets) | Initial order, first 10 | BPR-MF |
+|---|---:|---:|
+| `cbf` | 0.191892 | 0.255923 |
+| `pop` | 0.216381 | 0.294240 |
+| `own_then_cbf` | 0.503136 | 0.357625 |
+| `own_then_pop` | 0.502375 | 0.296890 |
+| `own_freq_then_pop` | 0.462952 | 0.296913 |
+
+| Recomputed classical baseline | Mean nDCG@10 |
+|---|---:|
+| Popularity | 0.216381 |
+| CBF | 0.191892 |
+| Latest Buy | 0.501732 |
+| Latest Buy or Sell | 0.487530 |
+
+All four classical scores exactly match the instructor's full-precision
+references. BPR improves the popularity and CBF initial orders, but reduces
+quality for all three history-seeded pools in this run. This does not establish
+an LLM effect; the fixed-pool LLM comparisons are still pending. No final team
+method was selected from these official scores.
+
+BPR trained on **11,936 historical users**, **785 assets** and **43,776 unique
+user-item pairs**. All 433 evaluation users were present in training, so there
+were **zero cold-user fallbacks** in every pool. No LLM inference was performed.
+
+The original uncached run took **11.588 s** from the start of the runner to
+validated predictions for all 14 methods: **4.283 s** for input checks, data
+loading and pool construction, **6.032 s** for BPR training, **0.029 s** for
+reranking all pools, and **1.244 s** for writing and validating artifacts.
+Excluding training, generation took **5.556 s**. These measurements include
+preprocessing and disk export, exclude interpreter/import startup and later
+truth loading/scoring, and are local timings for the whole comparison, not
+official tie-break timings for a single method. A cache hit reuses the original
+generation timings and is explicitly labelled in its summary.
+
+Validation: the standalone instructor evaluator produced exactly the same
+scores for all **14 methods**. The BPR training-pair set also matched the
+official loader's deduplicated historical interactions. A fresh rerun and
+cache reuse are checked by the reproducibility test above.
+
 The instructor's six supplied reference scores are listed separately in
 [results/validation/README.md](results/validation/README.md).

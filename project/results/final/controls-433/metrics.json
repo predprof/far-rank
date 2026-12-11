@@ -1,0 +1,211 @@
+{
+  "settings": {
+    "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+    "protocol": {
+      "cutoff": "2021-09-01",
+      "end_exclusive": "2021-10-31",
+      "horizon_days": 60,
+      "cohort": "warm",
+      "users_file": "users.txt",
+      "users_sha256": "eaf915bb84a1c9753164745544a62c3e555fbf45f992a9d002f6b4e84a8a000a",
+      "users": 433,
+      "eligible_assets": 785,
+      "nonempty_truth": 433,
+      "selection": "As-of customer metadata; at least one eligible Buy in the selection history window and at least three distinct eligible Buy ISINs in the evaluation window. No prefilter by another course roster.",
+      "repeat_allowed": true,
+      "k": 10,
+      "empty_truth": "zero in primary mean; none in the official list",
+      "source_sha256": {
+        "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+        "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+        "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+        "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+      },
+      "protocol_id": "far-trans-gsb-fkn-final-433-v1",
+      "official_cohorts": [
+        "GSB",
+        "FKN"
+      ],
+      "selection_history_start": "2021-06-01",
+      "selection_min_distinct_eval_buys": 3,
+      "selection_result_sha256": "44ec5a854cea636a5ea6e02f95bdc65616ab42c515abd964cc96cfe73f8330f3"
+    },
+    "pools": [
+      "cbf",
+      "pop",
+      "own_then_cbf",
+      "own_then_pop",
+      "own_freq_then_pop"
+    ],
+    "candidate_count": 50,
+    "bpr": {
+      "factors": 32,
+      "epochs": 10,
+      "seed": 42,
+      "lr": 0.05,
+      "reg": 0.01
+    },
+    "source_sha256": {
+      "project/algorithms/controls.py": "fe6fbad34342b79bb6e0f5ec6296f579e57756316614f0a5a884836994dde40d",
+      "project/evaluation/official.py": "409372845417cf4647c6189c09bc2cad5a6a6f0d606446064970a00089cd9676",
+      "session3-retrieval/pools.py": "d0cc7c57586c894e1c61f09d221f81131f966f504f8d2013afa83cec7e0c759f",
+      "session3-retrieval/mf.py": "c96fe23303c9654542b1754c35ffa850d37c8ddeaf7739a7e4c0cc6c69e79c1b"
+    },
+    "package_source_sha256": {
+      "fkn_final_evaluate.py": "f1d0db35c230da6630ed66a3005d1c8efd47f5bc0c5c2a2b41cbace205f76e1e",
+      "far_trans_starter/starter.py": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24"
+    },
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "system": "Darwin",
+      "machine": "arm64",
+      "pythonhashseed": "42",
+      "openblas_num_threads": "1",
+      "omp_num_threads": "1"
+    }
+  },
+  "code_commit": "8877af521f0a75032df741728a5ee3c26e41a152",
+  "artifacts_sha256": {
+    "pools.json": "36524f4a0f77b4723bfa34e5ca7ea6c695e82d7b2b2109f3e19b01b3669a7ef2",
+    "predictions.csv": "08d3d06a76022c8a20275c6b3f58804a8d74fbe2d939f3ae21d9473b2db96a64"
+  },
+  "bpr": {
+    "n_users": 11936,
+    "n_items": 785,
+    "n_pairs": 43776,
+    "losses": [
+      0.659578821258299,
+      0.47470555892736005,
+      0.3281711244149331,
+      0.23583167829602078,
+      0.17707620565130963,
+      0.14651494326418454,
+      0.12402090532682794,
+      0.10925869722738595,
+      0.09767997145316284,
+      0.08949209544580343
+    ]
+  },
+  "bpr_cold_users": {
+    "cbf": 0,
+    "pop": 0,
+    "own_then_cbf": 0,
+    "own_then_pop": 0,
+    "own_freq_then_pop": 0
+  },
+  "excluded_rows": {
+    "reconstructed_initial_position_rows": 38019
+  },
+  "timings_seconds": {
+    "checks_load_and_pool_build": 4.282686209015083,
+    "bpr_training": 6.032131832966115,
+    "ranking_all_pools": 0.02915345801739022,
+    "export_and_validation": 1.2440714999684133,
+    "total_generation_including_training": 11.588042999967001,
+    "generation_excluding_training": 5.555911167000886
+  },
+  "cache_reused": false,
+  "metrics": {
+    "cbf": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.19189156453440592,
+      "ndcg_at_10_nonempty": 0.19189156453440592
+    },
+    "cbf/bpr_mf": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.2559227020587025,
+      "ndcg_at_10_nonempty": 0.2559227020587025
+    },
+    "cbf/initial_order_first10": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.19189156453440592,
+      "ndcg_at_10_nonempty": 0.19189156453440592
+    },
+    "latest_buy": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.5017324973355878,
+      "ndcg_at_10_nonempty": 0.5017324973355878
+    },
+    "latest_buy_or_sell": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.4875304836369749,
+      "ndcg_at_10_nonempty": 0.4875304836369749
+    },
+    "own_freq_then_pop/bpr_mf": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.2969125219478492,
+      "ndcg_at_10_nonempty": 0.2969125219478492
+    },
+    "own_freq_then_pop/initial_order_first10": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.4629524247220539,
+      "ndcg_at_10_nonempty": 0.4629524247220539
+    },
+    "own_then_cbf/bpr_mf": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.35762524628879516,
+      "ndcg_at_10_nonempty": 0.35762524628879516
+    },
+    "own_then_cbf/initial_order_first10": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.5031362651996912,
+      "ndcg_at_10_nonempty": 0.5031362651996912
+    },
+    "own_then_pop/bpr_mf": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.2968902467731444,
+      "ndcg_at_10_nonempty": 0.2968902467731444
+    },
+    "own_then_pop/initial_order_first10": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.502375325083334,
+      "ndcg_at_10_nonempty": 0.502375325083334
+    },
+    "pop/bpr_mf": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.2942399069480461,
+      "ndcg_at_10_nonempty": 0.2942399069480461
+    },
+    "pop/initial_order_first10": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.21638089490466908,
+      "ndcg_at_10_nonempty": 0.21638089490466908
+    },
+    "popularity": {
+      "users": 433,
+      "nonempty_truth_users": 433,
+      "empty_truth_users": 0,
+      "ndcg_at_10": 0.21638089490466908,
+      "ndcg_at_10_nonempty": 0.21638089490466908
+    }
+  },
+  "official_evaluation": true,
+  "llm_inference": false
+}

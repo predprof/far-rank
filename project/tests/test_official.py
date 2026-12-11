@@ -3,6 +3,8 @@
 import copy
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -149,6 +151,66 @@ class EvaluationTests(unittest.TestCase):
                 official.load_data(starter, self.package, self.root, protocol)
         self.assertEqual(load.call_args.args[1:], ("2021-09-01", 0))
         self.assertEqual(select.call_args.args[3:], (None, self.package / "users.txt"))
+
+
+class SavedRunTests(unittest.TestCase):
+    """Optional integration checks against the real data and completed run."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not all(os.environ.get(key) for key in ("FAR_TRANS_PACKAGE", "FAR_TRANS_DATA")):
+            raise unittest.SkipTest("Set FAR_TRANS_PACKAGE and FAR_TRANS_DATA to check the saved run")
+        cls.package = Path(os.environ["FAR_TRANS_PACKAGE"])
+        cls.data = Path(os.environ["FAR_TRANS_DATA"])
+        cls.run_dir = Path(os.environ.get("FAR_TRANS_RUN", "project/results/local/controls-433"))
+
+    def test_all_14_methods_match_standalone_official_evaluator(self):
+        published = official.read_json(Path("project/results/final/controls-433/metrics.json"))
+        for method in sorted(official.expected_methods()):
+            with self.subTest(method=method):
+                process = subprocess.run([
+                    sys.executable, str(self.package / "fkn_final_evaluate.py"),
+                    "--data-dir", str(self.data), "--predictions",
+                    str(self.run_dir / "predictions.csv"), "--method", method,
+                ], capture_output=True, text=True, check=True)
+                scored = json.loads(process.stdout)
+                self.assertEqual(scored["metrics"], published["metrics"][method])
+                self.assertEqual(scored["protocol_sha256"], official.PROTOCOL_SHA256)
+        reference = official.read_json(self.package / "reference_metrics/result.json")
+        for method in controls.BASELINES:
+            self.assertEqual(published["metrics"][method], reference["metrics"][method])
+
+    def test_bpr_pairs_equal_the_deduplicated_official_history(self):
+        from datetime import date
+
+        evaluator = controls.load_module("history_check", self.package / "fkn_final_evaluate.py")
+        protocol = official.load_protocol(self.package, self.data)
+        assets, _, history, _, _, _ = official.load_data(
+            evaluator.starter, self.package, self.data, protocol)
+        pairs = controls.mf.read_pre_cutoff_buys(self.data, date.fromisoformat(protocol["cutoff"]))
+        retained = {uid: items & set(assets) for uid, items in pairs.items()}
+        retained = {uid: items for uid, items in retained.items() if items}
+        self.assertEqual(retained, {uid: set(counts) for uid, counts in history.items()})
+
+    def test_fresh_run_is_identical_and_second_run_reuses_cache(self):
+        published = official.read_json(Path("project/results/final/controls-433/metrics.json"))
+        environment = dict(os.environ, PYTHONHASHSEED="42", OPENBLAS_NUM_THREADS="1",
+                           OMP_NUM_THREADS="1")
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir, summary = Path(temporary) / "run", Path(temporary) / "metrics.json"
+            command = [sys.executable, "-m", "project.evaluation.official",
+                       "--package-dir", str(self.package), "--data-dir", str(self.data),
+                       "--run-dir", str(run_dir), "--summary", str(summary)]
+            subprocess.run(command, env=environment, capture_output=True, check=True)
+            fresh = official.read_json(summary)
+            self.assertFalse(fresh["cache_reused"])
+            self.assertEqual(fresh["metrics"], published["metrics"])
+            self.assertEqual(fresh["artifacts_sha256"], published["artifacts_sha256"])
+            subprocess.run(command, env=environment, capture_output=True, check=True)
+            cached = official.read_json(summary)
+            self.assertTrue(cached["cache_reused"])
+            self.assertEqual(cached["metrics"], fresh["metrics"])
+            self.assertEqual(cached["timings_seconds"], fresh["timings_seconds"])
 
 
 if __name__ == "__main__":
