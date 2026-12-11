@@ -1,0 +1,250 @@
+{
+  "review_date": "2026-12-11",
+  "timezone": "Europe/Moscow",
+  "purpose": "Evidence for remaining-work plan; source review and small existing test suites, no new model training/inference or team official evaluation.",
+  "repositories": [
+    {
+      "path_relative_to_workspace": "far-rank",
+      "head": "8221cff02668d3691a03ff9edd3ad073575335ed",
+      "branch": "main",
+      "tracked_diff": "",
+      "status": "?? docs/"
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3",
+      "head": "23c781f41efeff302b8a381901750ef60d8863c1",
+      "branch": "alina-session3-d100",
+      "tracked_diff": "",
+      "status": ""
+    }
+  ],
+  "test_observations_from_this_audit": [
+    {
+      "cwd_relative_to_workspace": "far-rank/session2-ranker",
+      "argv": [
+        "/Users/raimova-al/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_repair",
+        "-v"
+      ],
+      "tests_run": 11,
+      "passed": 11,
+      "errors": 0,
+      "result": "OK"
+    },
+    {
+      "cwd_relative_to_workspace": "far-rank-session3/session3-retrieval",
+      "argv": [
+        "/Users/raimova-al/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_pipeline",
+        "-v"
+      ],
+      "tests_run": 23,
+      "passed": 22,
+      "errors": 1,
+      "result": "FAILED (errors=1)",
+      "error_test": "ContextBudgetFailure.test_both_policies_agree_when_there_is_no_text",
+      "exception": "FileNotFoundError",
+      "missing_path": "/private/tmp/far-rank-course.EicF5c/project/far-trans-llm/ranker.py"
+    }
+  ],
+  "test_observation_note": "Summaries of test commands executed earlier in this same audit; full stdout was shown through tools but was not archived. Tests were not repeated solely to create this record.",
+  "upstream_symlink": {
+    "path_relative_to_workspace": "far-rank-session3/RecSys-LLMs",
+    "target": "/private/tmp/far-rank-course.EicF5c",
+    "target_exists": false
+  },
+  "existing_prediction_artifacts": [
+    {
+      "path_relative_to_workspace": "far-rank-session3/outputs/alina/d100/baseline/predictions.csv",
+      "header": [
+        "method",
+        "user_id",
+        "rank",
+        "ISIN"
+      ],
+      "data_rows": 4000,
+      "cutoff": "2021-06-01",
+      "user_count": 100
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/outputs/alina/d100/predictions.csv",
+      "header": [
+        "pool",
+        "method",
+        "user",
+        "rank",
+        "asset",
+        "relevant"
+      ],
+      "data_rows": 37000,
+      "cutoff": "2021-06-01",
+      "user_count": 100
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/outputs/alina/d1000/baseline/predictions.csv",
+      "header": [
+        "method",
+        "user_id",
+        "rank",
+        "ISIN"
+      ],
+      "data_rows": 40000,
+      "cutoff": "2021-06-01",
+      "user_count": 1000
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/outputs/alina/d300/baseline/predictions.csv",
+      "header": [
+        "method",
+        "user_id",
+        "rank",
+        "ISIN"
+      ],
+      "data_rows": 12000,
+      "cutoff": "2021-06-01",
+      "user_count": 300
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/outputs/alina/d300/predictions.csv",
+      "header": [
+        "pool",
+        "method",
+        "user",
+        "rank",
+        "asset",
+        "relevant"
+      ],
+      "data_rows": 111000,
+      "cutoff": "2021-06-01",
+      "user_count": 300
+    }
+  ],
+  "coverage_arithmetic_check": [
+    {
+      "pool": "cbf",
+      "users": 300,
+      "users_generated": 300,
+      "generation_failed": 3,
+      "provided_invalid_including_generation_failures": 61,
+      "stored_valid_only_coverage": 0.7866666666666666,
+      "accepted_over_full_cohort": 0.7966666666666666
+    },
+    {
+      "pool": "pop",
+      "users": 300,
+      "users_generated": 300,
+      "generation_failed": 3,
+      "provided_invalid_including_generation_failures": 54,
+      "stored_valid_only_coverage": 0.81,
+      "accepted_over_full_cohort": 0.82
+    },
+    {
+      "pool": "own_freq_then_pop",
+      "users": 300,
+      "users_generated": 300,
+      "generation_failed": 3,
+      "provided_invalid_including_generation_failures": 75,
+      "stored_valid_only_coverage": 0.74,
+      "accepted_over_full_cohort": 0.75
+    }
+  ],
+  "readme_matches_head": true,
+  "source_files": [
+    {
+      "path_relative_to_workspace": "far-rank/README.md",
+      "sha256": "74aede38bd6048546644319694a9b1eae3f38ded38c51ee8bcd875cacdbe93f8",
+      "bytes": 381
+    },
+    {
+      "path_relative_to_workspace": "far-rank/session2-ranker/prepare_splits.py",
+      "sha256": "9f98f79f192d3c2c3f7bf7192122336b670dc7b108fac17027183ffe2734ebd2",
+      "bytes": 8379
+    },
+    {
+      "path_relative_to_workspace": "far-rank/session2-ranker/prepare_rerank_inputs.py",
+      "sha256": "7743ad696c4c06cd973a2fb978578e7574bfed1755e5604f97e981c33c9c2fe4",
+      "bytes": 6467
+    },
+    {
+      "path_relative_to_workspace": "far-rank/session2-ranker/run_zero_shot.py",
+      "sha256": "89e66cc5f4105b108ab0db018986b0755ebcdefe96a6710bf8a35f839c32ffdc",
+      "bytes": 9524
+    },
+    {
+      "path_relative_to_workspace": "far-rank/session2-ranker/run.sh",
+      "sha256": "2b75e707c338e769747c4499195e8ef2496af6c359ba7967970c068153f1b5c1",
+      "bytes": 1817
+    },
+    {
+      "path_relative_to_workspace": "far-rank/session2-ranker/run_all.sh",
+      "sha256": "05311cdcbe973c850830244a64960529549e59d77af5cd8009c55e1edcc67ded",
+      "bytes": 2464
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/generate.py",
+      "sha256": "00960e2c35b42d4b27b89bdb9be1f6b2446f522232bb76532da7748dbb756116",
+      "bytes": 8961
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/evaluate.py",
+      "sha256": "aa93b992023dae13b8c3a71f35d5033f5116752090cd1cdb04b1c3da9271d367",
+      "bytes": 15010
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/alina_d100.py",
+      "sha256": "e2609b2af2d3cc2777a2222d00f164bf6f290050c4b124d02413f5b6e2d6eb8b",
+      "bytes": 18524
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/alina_generate.py",
+      "sha256": "9bf11192bc5d84f82d5e7cac04e8c060bbef05c5acd7a48f4e8a3112eb617409",
+      "bytes": 4686
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/pools.py",
+      "sha256": "d0cc7c57586c894e1c61f09d221f81131f966f504f8d2013afa83cec7e0c759f",
+      "bytes": 3159
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/run_all.sh",
+      "sha256": "9dc4bfc9482b1c9b99cd2c35fb1d0e46b8a29ff736dc75448afee5208fe7050d",
+      "bytes": 3395
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/results/metrics_d300.json",
+      "sha256": "de83b079f7c0de8a82ba5238fd38d321df086b9f0a2ac26a034763a4bb147aba",
+      "bytes": 12261
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/results/alina_d300.json",
+      "sha256": "14f5ef1548daca1716f1b47bd5fe9f2833bab9884004b0c9c2ccc0e81c10d22f",
+      "bytes": 37099
+    },
+    {
+      "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/FKN_Final_Defence_Instructions.md",
+      "sha256": "14740134aa7217721ee067889607d0736030eb515817ad03c23f25fb0d5fba4f",
+      "bytes": 10146
+    },
+    {
+      "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/protocol.json",
+      "sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+      "bytes": 1292
+    }
+  ],
+  "official_reference_evaluation_evidence": "far-rank/docs/evidence/final-package-433-reference-check.json",
+  "limitations": [
+    "Stored research scores were read, not regenerated by new inference in this audit.",
+    "Presence of raw caches and development CSVs is not a full integrity verification of every cached record.",
+    "No per-user official evaluation purchases were inspected for variant selection.",
+    "No final team artifact was found in the inspected project locations; other locations and partner-owned artifacts may exist.",
+    "Remote HEAD was not refreshed in this implementation audit; local commits identify the reviewed code.",
+    "Submission, review URL accessibility, registration, repository permissions and defence booking were not verified.",
+    "No merge, code fix, model run, official team submission or remote repository write was performed."
+  ]
+}

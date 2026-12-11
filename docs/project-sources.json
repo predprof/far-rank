@@ -1,0 +1,416 @@
+{
+  "review_date": "2026-12-11",
+  "timezone": "Europe/Moscow",
+  "purpose": "Persistent source ledger for FAR-Rank final-project requirements, updated for official 433-user package and user-supplied instructor messages. References were rescored; no model training/inference or submission.",
+  "local_sources": [
+    {
+      "path_relative_to_workspace": "presentation/LLM4Rec. Final Project Defence.pdf",
+      "sha256": "c826f9d37f06cf6068dbdb799afd255a152e1f40ef8f13558e7271a8d7ce9c07",
+      "bytes": 2641322,
+      "pages": 16,
+      "role": "instructor_material"
+    },
+    {
+      "path_relative_to_workspace": "presentation/LLM4Recsys 07. LLM-Based Recommendation and FAR-Trans Project.pdf",
+      "sha256": "d65b04c9b78ee4c7b3e7858c935fa82a699fae298d61e718555027d72ab40029",
+      "bytes": 1557901,
+      "pages": 19,
+      "role": "instructor_material"
+    },
+    {
+      "path_relative_to_workspace": "presentation/LLM4Recsys 08. LLM-Based Recommendation and FAR-Trans Project.pdf",
+      "sha256": "0074b9791b53804c271d7a07648c2c1815aa73245f1508bf369017a5e1cbb6a3",
+      "bytes": 4805824,
+      "pages": 22,
+      "role": "instructor_material"
+    },
+    {
+      "path_relative_to_workspace": "presentation/_LLM4Recsys 09. Beyond Fixed Prompts.pdf",
+      "sha256": "5109c269530f1fcef43483ec8fd233dd6d70b1f163583a8171b7100d82132384",
+      "bytes": 6548128,
+      "pages": 28,
+      "role": "instructor_material"
+    },
+    {
+      "path_relative_to_workspace": "presentation/_LLM4Recsys 10. Fine-tuning a Recommender.pdf",
+      "sha256": "7a6206e4d18a9f541c70863e1c5de4a32d569173f3353d30a60e2e1bf830ff62",
+      "bytes": 2844749,
+      "pages": 19,
+      "role": "instructor_material"
+    },
+    {
+      "path_relative_to_workspace": "presentation/project_FKN.md",
+      "sha256": "0f60a7382e2db74a33ce92ca65a941fa08fd278ca870aa8f8aa04a5d77056d43",
+      "bytes": 12160,
+      "role": "instructor_material"
+    },
+    {
+      "path_relative_to_workspace": "outputs/far-rank/raimova_alina_session3_report.md",
+      "sha256": "0858873806c89a7f37e7b37b18efb20dce7966b97029ce24525570d12e620cba",
+      "bytes": 14356,
+      "role": "existing_local_team_artifact_not_rerun"
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/results/ALINA_D100.md",
+      "sha256": "9e0545e9b0abe2d09988bea93c5e4a2f6f313120e6881c7f9d7353f369915838",
+      "bytes": 7645,
+      "role": "existing_local_team_artifact_not_rerun"
+    },
+    {
+      "path_relative_to_workspace": "far-rank-session3/session3-retrieval/results/ALINA_D300.md",
+      "sha256": "536d7fc0aa5c9176284e5a903d357ecc2515b18a63fcc7c1c19cf91a957cd9c2",
+      "bytes": 3265,
+      "role": "existing_local_team_artifact_not_rerun"
+    }
+  ],
+  "github_sources": [
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "homework_guidelines.pdf",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/homework_guidelines.pdf",
+      "bytes": 691821,
+      "sha256": "d270aa2afb33663f749b188229bbb09171ef71685822dfd9f706f2d3d1b4f9d5",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/homework_guidelines.pdf"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans-llm/HW1_TO_HW2.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans-llm/HW1_TO_HW2.md",
+      "bytes": 4108,
+      "sha256": "4d9c098c370c028fd4713f2f2283580ed0aff652051c42a606bd366c08f691ae",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans-llm/HW1_TO_HW2.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans-llm/README.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans-llm/README.md",
+      "bytes": 8983,
+      "sha256": "72888ca084c30ebb4a7bda5ecd36fff15b3528837ac4fe46797d5d6ed35672f3",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans-llm/README.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans-news-rag/README.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans-news-rag/README.md",
+      "bytes": 3782,
+      "sha256": "bb5aa5640654a3f3b5afcb79444650e289a227ef1934f7cf2e6a7a643cfde0f4",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans-news-rag/README.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans/ANNOUNCEMENT.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/ANNOUNCEMENT.md",
+      "bytes": 1991,
+      "sha256": "ba8311c2122df3e6dd36f4983c5e378fd6fbbf37d476edf9136e91902c4bbe1b",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/ANNOUNCEMENT.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans/README.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/README.md",
+      "bytes": 15010,
+      "sha256": "69085c2d47737ed546a4987eaa2c490d55702a2e587ecb89fa635328adb11cd4",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/README.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans/instructions/homework1.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/homework1.md",
+      "bytes": 10025,
+      "sha256": "b888101735338b5509f20ed70683148619c0e5f990a59d9684d5e2f2b467a24e",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/homework1.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans/instructions/homework2.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/homework2.md",
+      "bytes": 7096,
+      "sha256": "2d3a90d560492de7cf5f460a6f835fcba01c24481c1a6e745c2cc4c781a7a8bb",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/homework2.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans/instructions/homework3.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/homework3.md",
+      "bytes": 3798,
+      "sha256": "8b3c3c241840fea80d3a6ffa4f908b19bec868a57184121ecb5732a5ac3c883e",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/homework3.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans/instructions/project_FKN.md",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/project_FKN.md",
+      "bytes": 12160,
+      "sha256": "0f60a7382e2db74a33ce92ca65a941fa08fd278ca870aa8f8aa04a5d77056d43",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/instructions/project_FKN.md"
+    },
+    {
+      "repository": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "path": "project/far-trans/starter.py",
+      "url": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/starter.py",
+      "bytes": 22298,
+      "sha256": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/dryjins/RecSys-LLMs/blob/97a6d453ef4de83f18ee2587e2e39b72f3663539/project/far-trans/starter.py"
+    },
+    {
+      "repository": "predprof/far-rank",
+      "commit": "01247458f5c7bd884b454a12695ad6b4ae0beecf",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/predprof/far-rank/01247458f5c7bd884b454a12695ad6b4ae0beecf/README.md",
+      "bytes": 381,
+      "sha256": "74aede38bd6048546644319694a9b1eae3f38ded38c51ee8bcd875cacdbe93f8",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/predprof/far-rank/blob/01247458f5c7bd884b454a12695ad6b4ae0beecf/README.md"
+    },
+    {
+      "repository": "predprof/far-rank",
+      "commit": "01247458f5c7bd884b454a12695ad6b4ae0beecf",
+      "path": "session2-ranker/RESULTS.md",
+      "url": "https://raw.githubusercontent.com/predprof/far-rank/01247458f5c7bd884b454a12695ad6b4ae0beecf/session2-ranker/RESULTS.md",
+      "bytes": 2437,
+      "sha256": "f597e701747beb37c46ec44892aeab35a5ac8824cd96a9df60fdc8b2de835f91",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/predprof/far-rank/blob/01247458f5c7bd884b454a12695ad6b4ae0beecf/session2-ranker/RESULTS.md"
+    },
+    {
+      "repository": "predprof/far-rank",
+      "commit": "01247458f5c7bd884b454a12695ad6b4ae0beecf",
+      "path": "session2-ranker/results-alina/comparison.json",
+      "url": "https://raw.githubusercontent.com/predprof/far-rank/01247458f5c7bd884b454a12695ad6b4ae0beecf/session2-ranker/results-alina/comparison.json",
+      "bytes": 1525,
+      "sha256": "b5d44dd9d93041d86a7338c925ce9985486919bf5e08e7678b1581cbc7172783",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/predprof/far-rank/blob/01247458f5c7bd884b454a12695ad6b4ae0beecf/session2-ranker/results-alina/comparison.json"
+    },
+    {
+      "repository": "predprof/far-rank",
+      "commit": "01247458f5c7bd884b454a12695ad6b4ae0beecf",
+      "path": "session3-retrieval/README.md",
+      "url": "https://raw.githubusercontent.com/predprof/far-rank/01247458f5c7bd884b454a12695ad6b4ae0beecf/session3-retrieval/README.md",
+      "bytes": 5670,
+      "sha256": "57338d54799101d687634556c0077ae27149ec2e461ebe29815fe63004f48e42",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/predprof/far-rank/blob/01247458f5c7bd884b454a12695ad6b4ae0beecf/session3-retrieval/README.md"
+    },
+    {
+      "repository": "predprof/far-rank",
+      "commit": "01247458f5c7bd884b454a12695ad6b4ae0beecf",
+      "path": "session3-retrieval/results/TABLES.md",
+      "url": "https://raw.githubusercontent.com/predprof/far-rank/01247458f5c7bd884b454a12695ad6b4ae0beecf/session3-retrieval/results/TABLES.md",
+      "bytes": 3742,
+      "sha256": "a755e89bf4b5475f2a4e48342e739dcc43c6a2a3c31cb3ffd081ae006e1fc669",
+      "review_scope": "documentation and aggregate results; not a new experiment",
+      "browse_url": "https://github.com/predprof/far-rank/blob/01247458f5c7bd884b454a12695ad6b4ae0beecf/session3-retrieval/results/TABLES.md"
+    }
+  ],
+  "repository_heads": [
+    {
+      "repo": "dryjins/RecSys-LLMs",
+      "commit": "97a6d453ef4de83f18ee2587e2e39b72f3663539",
+      "tree": "68919ff571e4994c83bfa177d4275d208cc864e5",
+      "date": "2026-12-08T14:08:05Z",
+      "message": "Docs: simplify HW3 News RAG wording"
+    },
+    {
+      "repo": "predprof/far-rank",
+      "commit": "01247458f5c7bd884b454a12695ad6b4ae0beecf",
+      "tree": "607421616eef04f75e6c6b553a5c280f31d96b82",
+      "date": "2026-11-25T18:26:36Z",
+      "message": "Merge pull request #2 from predprof/session3-retrieval"
+    }
+  ],
+  "local_checkouts_at_review": [
+    {
+      "path": "far-rank",
+      "head_prefix": "8221cff",
+      "branch": "main",
+      "state_before_documentation_edit": "clean"
+    },
+    {
+      "path": "far-rank-session3",
+      "head": "23c781f41efeff302b8a381901750ef60d8863c1",
+      "branch": "alina-session3-d100",
+      "state": "clean"
+    }
+  ],
+  "verification": {
+    "pdf_pages_supplied": 104,
+    "all_supplied_pdf_pages_ocr_processed": true,
+    "key_slides_visually_checked": true,
+    "local_project_FKN_matches_remote_bytes": true,
+    "submission_performed": false,
+    "team_experiments_rerun": false,
+    "reference_predictions_rescored": true,
+    "reference_methods_checked": 6,
+    "all_reference_metrics_exact_match": true,
+    "reference_check_path_relative_to_workspace": "far-rank/docs/evidence/final-package-433-reference-check.json",
+    "reference_check_sha256": "2bf1ead3a80264d109bdd8e5617be5808b0ac70e0dcc6676c2290905d4829847",
+    "model_training_or_inference_performed": false,
+    "dataset_checksums_match_official": true
+  },
+  "missing_final_inputs": [
+    "FKN hand-in link",
+    "team slot booking link and exact slot time",
+    "common timing details for preprocessing and caching",
+    "separate team-paper page limit/template if announced elsewhere",
+    "actual accessible AI Review link for report"
+  ],
+  "missing_scope": "Official protocol, users and evaluator were supplied and checked. Remaining organizational items were not included in the provided materials; no assertion of non-publication in course chat/LMS.",
+  "official_package": {
+    "directory_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2",
+    "protocol_id": "far-trans-gsb-fkn-final-433-v1",
+    "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+    "users_count": 433,
+    "users_sha256": "eaf915bb84a1c9753164745544a62c3e555fbf45f992a9d002f6b4e84a8a000a",
+    "eligible_assets": 785,
+    "cutoff": "2021-09-01",
+    "end_exclusive": "2021-10-31",
+    "nonempty_truth_users": 433,
+    "files": [
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/FKN_Final_Defence_Instructions.md",
+        "sha256": "14740134aa7217721ee067889607d0736030eb515817ad03c23f25fb0d5fba4f",
+        "bytes": 10146
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/GSB_Final_Evaluation_Instructions.md",
+        "sha256": "81f627ed7bc0a3c5d18df6e6a8ad5fb4d8d2fc499ab8cfd00811eeca66b687ef",
+        "bytes": 1770
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/CONTRACT.md",
+        "sha256": "077359ef6dcc575a3c85c1e2673692ac072182587285e2ed1fb6ad3b2864cfcc",
+        "bytes": 4203
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/data_adapter.py",
+        "sha256": "54bab0b40873468960b5f6dd1edd973527ef6198455382881430d3bc103c7b93",
+        "bytes": 5373
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/encoder.py",
+        "sha256": "abfc9c9d4f65ede71cbc30d1d13594e33dd27d276103d4577db40809fa90aedd",
+        "bytes": 7876
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/ranker.py",
+        "sha256": "7c6b81794f7da10aab053074d86525b63d64aef10a08ff54ff5b6b8fa5de9f24",
+        "bytes": 9684
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/requirements-optional.txt",
+        "sha256": "afbb798c7ce286cfde753e5b3ad8b18b67c1758ab66ec1bd6ba70d3beca393cc",
+        "bytes": 280
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/runtime.py",
+        "sha256": "b807167090355b342bcab54bf39fed6c5a40bf7b74ffd7f1027768490333e5fd",
+        "bytes": 4489
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/test_encoder.py",
+        "sha256": "f55a6c0dffc1e4e4a893b1a3737c8cc094cc5264a9962434b630900e52d3afe2",
+        "bytes": 7251
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_llm_baselines/test_ranker.py",
+        "sha256": "05fc614297b96dadccc8d1ba8bb59a96067b04b380e5ed598870627f36d98803",
+        "bytes": 11684
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_starter/README.md",
+        "sha256": "6a4d1ac54383a8e61a47c53481f3ac23d6be697c91d0effdb8e9dc1a9b196855",
+        "bytes": 15298
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_starter/extensions.py",
+        "sha256": "c80ddbe27846d2f0ca49ce4a66365f4951db2a226b141f5ce1b3b3fdc94114a9",
+        "bytes": 552
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_starter/starter.py",
+        "sha256": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+        "bytes": 22298
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/far_trans_starter/test_starter.py",
+        "sha256": "e813a29275ef59bff57c29dee78f5281f865fd86d40dc759b5324929c09186fa",
+        "bytes": 36770
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py",
+        "sha256": "f1d0db35c230da6630ed66a3005d1c8efd47f5bc0c5c2a2b41cbace205f76e1e",
+        "bytes": 4574
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/protocol.json",
+        "sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+        "bytes": 1292
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/predictions.csv",
+        "sha256": "5a0fe7b60e0a34ee95596a2ba5d8fb2c3884e896e6f12ee3a2a00804dcb8d5e4",
+        "bytes": 1301624
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/result.json",
+        "sha256": "206989f7afdcdb3046e2c62a74da1c26aa001e0545c31906e848a8fab93660dc",
+        "bytes": 1961
+      },
+      {
+        "path_relative_to_workspace": "FAR_Trans_GSB_FKN_Final_433_v2/users.txt",
+        "sha256": "eaf915bb84a1c9753164745544a62c3e555fbf45f992a9d002f6b4e84a8a000a",
+        "bytes": 9093
+      }
+    ]
+  },
+  "instructor_messages": {
+    "source": "Quoted by the user in this chat",
+    "received_date": "2026-12-11",
+    "original_timestamps_available": false,
+    "saved_path_relative_to_workspace": "far-rank/docs/instructor-updates-2026-12-11.md",
+    "sha256": "b5aaf1d6ac84ef3cbdd830c0e3af6a91f6e38f3532821bfd15184835a7f227cf",
+    "deadline_override": "2026-12-15T01:00:00+03:00",
+    "defence_date_unchanged": "2026-12-15",
+    "precedence": "The explicit deadline extension overrides the old deadline in the package README and slides."
+  },
+  "superseded_requirements": [
+    {
+      "old": "500 users / 5000 rows",
+      "new": "433 users / 4330 rows",
+      "source": "FKN_Final_Defence_Instructions.md and protocol.json"
+    },
+    {
+      "old": "2026-12-14 23:59 MSK deadline",
+      "new": "2026-12-15 01:00 MSK deadline",
+      "source": "instructor deadline-extension message supplied by user"
+    },
+    {
+      "old": "provided LLM Ranker required as final reference",
+      "new": "provided Ranker optional; matched original candidate order required for reranking claims",
+      "source": "FKN_Final_Defence_Instructions.md sections 3-4"
+    }
+  ]
+}

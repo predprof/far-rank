@@ -1,0 +1,197 @@
+{
+  "checked_on": "2026-12-11",
+  "scope": "Rescoring supplied reference predictions only. No model inference, training, per-user label inspection, team prediction generation, or submission.",
+  "python_version": "3.13.7 (main, Aug 14 2025, 11:12:11) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "package_directory": "FAR_Trans_GSB_FKN_Final_433_v2",
+  "evaluator_sha256": "f1d0db35c230da6630ed66a3005d1c8efd47f5bc0c5c2a2b41cbace205f76e1e",
+  "starter_sha256": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+  "all_six_match_exactly": true,
+  "results": [
+    {
+      "method": "cbf",
+      "command_argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py",
+        "--data-dir",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR-Trans",
+        "--predictions",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/predictions.csv",
+        "--method",
+        "cbf"
+      ],
+      "exit_code": 0,
+      "matches_reference_metrics_exactly": true,
+      "evaluator_output": {
+        "method": "cbf",
+        "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+        "predictions_sha256": "5a0fe7b60e0a34ee95596a2ba5d8fb2c3884e896e6f12ee3a2a00804dcb8d5e4",
+        "excluded_rows": {
+          "reconstructed_initial_position_rows": 38019
+        },
+        "metrics": {
+          "users": 433,
+          "nonempty_truth_users": 433,
+          "empty_truth_users": 0,
+          "ndcg_at_10": 0.19189156453440592,
+          "ndcg_at_10_nonempty": 0.19189156453440592
+        }
+      }
+    },
+    {
+      "method": "latest_buy",
+      "command_argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py",
+        "--data-dir",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR-Trans",
+        "--predictions",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/predictions.csv",
+        "--method",
+        "latest_buy"
+      ],
+      "exit_code": 0,
+      "matches_reference_metrics_exactly": true,
+      "evaluator_output": {
+        "method": "latest_buy",
+        "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+        "predictions_sha256": "5a0fe7b60e0a34ee95596a2ba5d8fb2c3884e896e6f12ee3a2a00804dcb8d5e4",
+        "excluded_rows": {
+          "reconstructed_initial_position_rows": 38019
+        },
+        "metrics": {
+          "users": 433,
+          "nonempty_truth_users": 433,
+          "empty_truth_users": 0,
+          "ndcg_at_10": 0.5017324973355878,
+          "ndcg_at_10_nonempty": 0.5017324973355878
+        }
+      }
+    },
+    {
+      "method": "latest_buy_or_sell",
+      "command_argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py",
+        "--data-dir",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR-Trans",
+        "--predictions",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/predictions.csv",
+        "--method",
+        "latest_buy_or_sell"
+      ],
+      "exit_code": 0,
+      "matches_reference_metrics_exactly": true,
+      "evaluator_output": {
+        "method": "latest_buy_or_sell",
+        "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+        "predictions_sha256": "5a0fe7b60e0a34ee95596a2ba5d8fb2c3884e896e6f12ee3a2a00804dcb8d5e4",
+        "excluded_rows": {
+          "reconstructed_initial_position_rows": 38019
+        },
+        "metrics": {
+          "users": 433,
+          "nonempty_truth_users": 433,
+          "empty_truth_users": 0,
+          "ndcg_at_10": 0.4875304836369749,
+          "ndcg_at_10_nonempty": 0.4875304836369749
+        }
+      }
+    },
+    {
+      "method": "llmrec_encoder",
+      "command_argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py",
+        "--data-dir",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR-Trans",
+        "--predictions",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/predictions.csv",
+        "--method",
+        "llmrec_encoder"
+      ],
+      "exit_code": 0,
+      "matches_reference_metrics_exactly": true,
+      "evaluator_output": {
+        "method": "llmrec_encoder",
+        "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+        "predictions_sha256": "5a0fe7b60e0a34ee95596a2ba5d8fb2c3884e896e6f12ee3a2a00804dcb8d5e4",
+        "excluded_rows": {
+          "reconstructed_initial_position_rows": 38019
+        },
+        "metrics": {
+          "users": 433,
+          "nonempty_truth_users": 433,
+          "empty_truth_users": 0,
+          "ndcg_at_10": 0.3536965659266998,
+          "ndcg_at_10_nonempty": 0.3536965659266998
+        }
+      }
+    },
+    {
+      "method": "original_text_cbf",
+      "command_argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py",
+        "--data-dir",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR-Trans",
+        "--predictions",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/predictions.csv",
+        "--method",
+        "original_text_cbf"
+      ],
+      "exit_code": 0,
+      "matches_reference_metrics_exactly": true,
+      "evaluator_output": {
+        "method": "original_text_cbf",
+        "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+        "predictions_sha256": "5a0fe7b60e0a34ee95596a2ba5d8fb2c3884e896e6f12ee3a2a00804dcb8d5e4",
+        "excluded_rows": {
+          "reconstructed_initial_position_rows": 38019
+        },
+        "metrics": {
+          "users": 433,
+          "nonempty_truth_users": 433,
+          "empty_truth_users": 0,
+          "ndcg_at_10": 0.34986846531765775,
+          "ndcg_at_10_nonempty": 0.34986846531765775
+        }
+      }
+    },
+    {
+      "method": "popularity",
+      "command_argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py",
+        "--data-dir",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR-Trans",
+        "--predictions",
+        "/Users/raimova-al/Documents/study/master/res_sys/FAR_Trans_GSB_FKN_Final_433_v2/reference_metrics/predictions.csv",
+        "--method",
+        "popularity"
+      ],
+      "exit_code": 0,
+      "matches_reference_metrics_exactly": true,
+      "evaluator_output": {
+        "method": "popularity",
+        "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+        "predictions_sha256": "5a0fe7b60e0a34ee95596a2ba5d8fb2c3884e896e6f12ee3a2a00804dcb8d5e4",
+        "excluded_rows": {
+          "reconstructed_initial_position_rows": 38019
+        },
+        "metrics": {
+          "users": 433,
+          "nonempty_truth_users": 433,
+          "empty_truth_users": 0,
+          "ndcg_at_10": 0.21638089490466908,
+          "ndcg_at_10_nonempty": 0.21638089490466908
+        }
+      }
+    }
+  ]
+}
