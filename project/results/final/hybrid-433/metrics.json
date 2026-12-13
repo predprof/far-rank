@@ -1,0 +1,150 @@
+{
+  "users": 433,
+  "nonempty": 433,
+  "metric": "mean nDCG@10",
+  "bootstrap": {
+    "unit": "user",
+    "draws": 10000,
+    "seed": 42,
+    "interval": "95% pointwise paired percentile, unadjusted"
+  },
+  "scores": {
+    "latest_buy_or_sell": {
+      "mean": 0.4875304836369749,
+      "ci_low": 0.460588780438753,
+      "ci_high": 0.5140292876190757,
+      "nonempty_mean": 0.4875304836369749
+    },
+    "own_freq_then_pop/initial_order_first10": {
+      "mean": 0.4629524247220539,
+      "ci_low": 0.43694744622632115,
+      "ci_high": 0.48926129406053687,
+      "nonempty_mean": 0.4629524247220539
+    },
+    "own_freq_then_pop/bpr_mf": {
+      "mean": 0.2969125219478492,
+      "ci_low": 0.2733245015766109,
+      "ci_high": 0.3214235918016987,
+      "nonempty_mean": 0.2969125219478492
+    },
+    "own_freq_then_pop/llm_strict": {
+      "mean": 0.4510592955874387,
+      "ci_low": 0.42556365420038267,
+      "ci_high": 0.47673610358411195,
+      "nonempty_mean": 0.4510592955874387
+    },
+    "own_freq_then_pop/prompt_recency": {
+      "mean": 0.5056537137634871,
+      "ci_low": 0.47823942748888376,
+      "ci_high": 0.5324230929862435,
+      "nonempty_mean": 0.5056537137634871
+    },
+    "own_freq_then_pop/hybrid_strict_r50_q50": {
+      "mean": 0.5072612505458484,
+      "ci_low": 0.48093579955188676,
+      "ci_high": 0.5333376907384616,
+      "nonempty_mean": 0.5072612505458484
+    }
+  },
+  "hybrid_minus": {
+    "own_freq_then_pop/hybrid_strict_r50_q50": {
+      "own_freq_then_pop/prompt_recency": {
+        "mean": 0.0016075367823611831,
+        "ci_low": -0.009529649581943356,
+        "ci_high": 0.012941175704175727,
+        "wins": 170,
+        "losses": 181,
+        "ties": 82,
+        "changed_lists": 433
+      },
+      "own_freq_then_pop/llm_strict": {
+        "mean": 0.05620195495840966,
+        "ci_low": 0.04538031603942391,
+        "ci_high": 0.06701368520596193,
+        "wins": 250,
+        "losses": 89,
+        "ties": 94,
+        "changed_lists": 426
+      },
+      "own_freq_then_pop/initial_order_first10": {
+        "mean": 0.04430882582379449,
+        "ci_low": 0.03034261962658973,
+        "ci_high": 0.05822925682472798,
+        "wins": 227,
+        "losses": 127,
+        "ties": 79,
+        "changed_lists": 426
+      },
+      "own_freq_then_pop/bpr_mf": {
+        "mean": 0.21034872859799916,
+        "ci_low": 0.18534703246807535,
+        "ci_high": 0.23476148122539528,
+        "wins": 322,
+        "losses": 79,
+        "ties": 32,
+        "changed_lists": 433
+      },
+      "latest_buy_or_sell": {
+        "mean": 0.01973076690887348,
+        "ci_low": 0.005680079614667104,
+        "ci_high": 0.033657573637135126,
+        "wins": 201,
+        "losses": 162,
+        "ties": 70,
+        "changed_lists": 433
+      }
+    }
+  },
+  "stage": "official exploratory follow-up",
+  "cutoff": "2021-09-01",
+  "end_exclusive": "2021-10-31",
+  "selected_hybrid": {
+    "method": "own_freq_then_pop/hybrid_strict_r50_q50",
+    "pool": "own_freq_then_pop",
+    "policy": "llm_strict",
+    "recency_pct": 50,
+    "qwen_pct": 50,
+    "d300_mean": 0.052519433579301805
+  },
+  "development_sha256": "c7cc834bcfbec0cb4971cf4b20835d052893acc67d72bcfb22d410f45703505b",
+  "generation_audit": {
+    "strict_fallbacks": 55,
+    "changed_by_repair": 53,
+    "history_truncated": 79,
+    "cache_hits": 2,
+    "sha256": {
+      "identity.json": "8420bbae626f4afa5f30bade01dba82f6af7a11a0f9c79be2cf2aa05c614b6f0",
+      "generation_meta.json": "4c4ca7ad160f393cb39e29148859e89059b7aaf91d9d8d1a514e41997e5d32d9",
+      "responses.jsonl": "7cd1014503592df9a719d32b523cc2b21dcff66639adca72dc5da5fee08396f7",
+      "generations.jsonl": "b88449ce58d0a7d94279dadcffd56d05e3c0d9d491894b21f3311bb6db848e17"
+    }
+  },
+  "controls_sha256": "08d3d06a76022c8a20275c6b3f58804a8d74fbe2d939f3ae21d9473b2db96a64",
+  "controls_commit": "8877af521f0a75032df741728a5ee3c26e41a152",
+  "predictions_sha256": "1d7180e9b844df1f07784561cf902d6df0617229cb45bc1dde1021b8efdb09d3",
+  "evaluator_ndcg_at_10": 0.5072612505458484,
+  "provenance": {
+    "base_commit": "951ec0af6bb3204f6d206f28544de730360ce36e",
+    "python": "3.13.7",
+    "numpy": "2.4.6",
+    "source_sha256": {
+      "project/evaluation/hybrid.py": "01c158eb0defd2e80acba6479f8f2bbe080040267c59247215cdc021de655859",
+      "project/algorithms/rank_fusion.py": "05b1931556e7c99f20061cd55d661e80acde0c7e947fb3133fc027a61ad326ca",
+      "project/algorithms/prompt_recency.py": "a3689fd648355d8db9759280178f38f43f8fb692eba18c099bfb0cb558b95cc4",
+      "project/algorithms/rerank.py": "13f20a98aa8ec828fa401323c40b802db49fe7b0ae966299dfdebddeb6ca1195",
+      "project/algorithms/controls.py": "fe6fbad34342b79bb6e0f5ec6296f579e57756316614f0a5a884836994dde40d",
+      "project/evaluation/paired_comparison.py": "9f5f21b28ab4c1b6af674d26e287c0596db1946c76af7fc1c35ca2dbab00b95d",
+      "project/evaluation/official.py": "409372845417cf4647c6189c09bc2cad5a6a6f0d606446064970a00089cd9676",
+      "project/evaluation/llm_official.py": "ad839c3bd61b3a3623a13870a35f5fa1de26dee276f14e6d241fa2c23da55271",
+      "project/evaluation/compare.py": "65695cc490abc5e231c4c9dc2220496b6b371ca632caf0428f46b8eb8be8f9bd",
+      "session2-ranker/repair.py": "ebe4d403be3e081b1d43a1a03481f33589f44cec18c7ab24b1b964b2f9de33db",
+      "session3-retrieval/pools.py": "d0cc7c57586c894e1c61f09d221f81131f966f504f8d2013afa83cec7e0c759f"
+    },
+    "package_sha256": {
+      "fkn_final_evaluate.py": "f1d0db35c230da6630ed66a3005d1c8efd47f5bc0c5c2a2b41cbace205f76e1e",
+      "far_trans_starter/starter.py": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+      "far_trans_llm_baselines/ranker.py": "7c6b81794f7da10aab053074d86525b63d64aef10a08ff54ff5b6b8fa5de9f24",
+      "protocol.json": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9"
+    }
+  }
+}
