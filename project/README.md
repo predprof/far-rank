@@ -116,6 +116,16 @@ also must stay inside their saved candidates, and the initial control must
 preserve their order. Missing users are errors, never a smaller denominator.
 The primary nDCG@10 mean always includes all 433 users.
 
+## Recency and Qwen hybrid
+
+The [hybrid report and reproduction commands](reports/hybrid.md) cover the
+[16 development configurations](results/development/hybrid-d300/grid.csv) and
+the [single official evaluation](results/final/hybrid-433/metrics.json).
+The best D300 hybrid gave equal weight to Recency and Qwen Strict on
+`own_freq_then_pop`. It scored **0.507261 nDCG@10** on 433 users. The paired
+difference from Recency was +0.001608 (95% interval −0.009530 to +0.012941).
+This exploratory result leaves the benefit of adding Qwen uncertain.
+
 ## Paired Qwen comparison
 
 The [paired analysis](reports/paired-433.md) compares the original candidate
