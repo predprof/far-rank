@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from project.algorithms import controls, rerank
-from project.evaluation import official
+from project.evaluation import llm_official, official
 
 
 def paired_bootstrap(values, iterations, seed):
@@ -89,7 +89,9 @@ def run(args):
 
     means = {method: float(np.mean([by_user[uid] for uid in users]))
              for method, by_user in scores.items()}
-    gains, pools_tested = {}, sorted(meta)
+    # Pools keep the order they were passed on the command line, so the sign of
+    # the difference of gains is the team's and not alphabetical chance.
+    gains, pools_tested = {}, list(meta)
     for pool in pools_tested:
         control = scores[f"{pool}/initial_order_first10"]
         for name in rerank.POLICIES + ("bpr_mf",):
@@ -161,14 +163,18 @@ def main():
     parser.add_argument("--package-dir", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--generations", type=Path, nargs="+", required=True)
+    parser.add_argument("--generations", type=Path, nargs="+", required=True,
+                        help="one directory per pool; the difference of gains is "
+                             "reported as the first pool minus the second")
     parser.add_argument("--summary", type=Path, required=True)
-    parser.add_argument("--llm-dir", type=Path, default=controls.ROOT.parent /
-                        "RecSys-LLMs/project/far-trans-llm")
+    parser.add_argument("--llm-dir", type=Path,
+                        help="defaults to the official package's LLM baselines")
     parser.add_argument("--candidate-count", type=int, default=50)
     parser.add_argument("--bootstrap-iterations", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    if args.llm_dir is None:
+        args.llm_dir = args.package_dir / llm_official.LLM_SUBDIR
     try:
         run(args)
     except (ValueError, KeyError) as error:
