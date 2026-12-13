@@ -1,0 +1,282 @@
+{
+  "metric": "macro nDCG@10",
+  "users": 433,
+  "pool_order": [
+    "pop",
+    "own_freq_then_pop"
+  ],
+  "primary": "(pop repair - pop initial) - (own repair - own initial)",
+  "criterion": "The 95% paired percentile interval must be strictly positive.",
+  "decision": "supported",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 42,
+    "unit": "user",
+    "confidence": 0.95,
+    "method": "percentile",
+    "secondary_intervals": "pointwise, unadjusted"
+  },
+  "pools": {
+    "pop": {
+      "scores": {
+        "initial_order_first10": {
+          "mean": 0.2163808949046691,
+          "ci_low": 0.19519785361240746,
+          "ci_high": 0.23794475704831966
+        },
+        "bpr_mf": {
+          "mean": 0.2942399069480461,
+          "ci_low": 0.27058654126951204,
+          "ci_high": 0.3183741158578006
+        },
+        "llm_strict": {
+          "mean": 0.29804645324749396,
+          "ci_low": 0.27378253584078655,
+          "ci_high": 0.3225781967317866
+        },
+        "llm_repair": {
+          "mean": 0.35533904726017485,
+          "ci_low": 0.33104832086907476,
+          "ci_high": 0.37892029654562215
+        }
+      },
+      "contrasts": {
+        "bpr_mf - initial_order_first10": {
+          "mean": 0.07785901204337704,
+          "ci_low": 0.0618804732339866,
+          "ci_high": 0.09435371304689516
+        },
+        "llm_strict - initial_order_first10": {
+          "mean": 0.0816655583428249,
+          "ci_low": 0.06697351353020876,
+          "ci_high": 0.09686135954957026
+        },
+        "llm_repair - initial_order_first10": {
+          "mean": 0.1389581523555058,
+          "ci_low": 0.12151236043577457,
+          "ci_high": 0.15695303991340476
+        },
+        "llm_strict - bpr_mf": {
+          "mean": 0.003806546299447851,
+          "ci_low": -0.01599264282901721,
+          "ci_high": 0.0232542907791933
+        },
+        "llm_repair - bpr_mf": {
+          "mean": 0.06109914031212875,
+          "ci_low": 0.04048272266787256,
+          "ci_high": 0.08177724795813392
+        },
+        "llm_repair - llm_strict": {
+          "mean": 0.0572925940126809,
+          "ci_low": 0.04448015343379477,
+          "ci_high": 0.07050205713146511
+        }
+      }
+    },
+    "own_freq_then_pop": {
+      "scores": {
+        "initial_order_first10": {
+          "mean": 0.4629524247220539,
+          "ci_low": 0.43694744622632115,
+          "ci_high": 0.48926129406053687
+        },
+        "bpr_mf": {
+          "mean": 0.2969125219478492,
+          "ci_low": 0.2733245015766109,
+          "ci_high": 0.3214235918016987
+        },
+        "llm_strict": {
+          "mean": 0.4510592955874387,
+          "ci_low": 0.42556365420038267,
+          "ci_high": 0.47673610358411195
+        },
+        "llm_repair": {
+          "mean": 0.45144454724783145,
+          "ci_low": 0.4254036552128296,
+          "ci_high": 0.47718282326994277
+        }
+      },
+      "contrasts": {
+        "bpr_mf - initial_order_first10": {
+          "mean": -0.1660399027742046,
+          "ci_low": -0.18851182814983553,
+          "ci_high": -0.14380826579105704
+        },
+        "llm_strict - initial_order_first10": {
+          "mean": -0.011893129134615174,
+          "ci_low": -0.024605232761328834,
+          "ci_high": 0.000878938128414755
+        },
+        "llm_repair - initial_order_first10": {
+          "mean": -0.011507877474222454,
+          "ci_low": -0.024697179758360742,
+          "ci_high": 0.001560427698336453
+        },
+        "llm_strict - bpr_mf": {
+          "mean": 0.15414677363958948,
+          "ci_low": 0.13028755210883353,
+          "ci_high": 0.17806890511608314
+        },
+        "llm_repair - bpr_mf": {
+          "mean": 0.1545320252999822,
+          "ci_low": 0.13035945350183356,
+          "ci_high": 0.1788373143658969
+        },
+        "llm_repair - llm_strict": {
+          "mean": 0.0003852516603927195,
+          "ci_low": -0.0028143412094054805,
+          "ci_high": 0.0036637794644709125
+        }
+      }
+    }
+  },
+  "gain_differences_pop_minus_own": {
+    "llm_repair": {
+      "mean": 0.15046602982972826,
+      "ci_low": 0.13009653246235228,
+      "ci_high": 0.1707240478349716
+    },
+    "llm_strict": {
+      "mean": 0.09355868747744009,
+      "ci_low": 0.07501118656628364,
+      "ci_high": 0.11197690245319816
+    },
+    "bpr_mf": {
+      "mean": 0.24389891481758166,
+      "ci_low": 0.22112241018115658,
+      "ci_high": 0.2674606555478269
+    }
+  },
+  "scores_pop_minus_own": {
+    "initial_order_first10": {
+      "mean": -0.24657152981738478,
+      "ci_low": -0.270045575273595,
+      "ci_high": -0.22370547224691253
+    },
+    "bpr_mf": {
+      "mean": -0.0026726149998031,
+      "ci_low": -0.005547393077004334,
+      "ci_high": -0.00029370134421207936
+    },
+    "llm_strict": {
+      "mean": -0.1530128423399447,
+      "ci_low": -0.17564941911526089,
+      "ci_high": -0.13008891174637002
+    },
+    "llm_repair": {
+      "mean": -0.09610549998765654,
+      "ci_low": -0.11498800281126224,
+      "ci_high": -0.07731801937059163
+    }
+  },
+  "protocol": {
+    "cutoff": "2021-09-01",
+    "end_exclusive": "2021-10-31",
+    "horizon_days": 60,
+    "cohort": "warm",
+    "users_file": "users.txt",
+    "users_sha256": "eaf915bb84a1c9753164745544a62c3e555fbf45f992a9d002f6b4e84a8a000a",
+    "users": 433,
+    "eligible_assets": 785,
+    "nonempty_truth": 433,
+    "selection": "As-of customer metadata; at least one eligible Buy in the selection history window and at least three distinct eligible Buy ISINs in the evaluation window. No prefilter by another course roster.",
+    "repeat_allowed": true,
+    "k": 10,
+    "empty_truth": "zero in primary mean; none in the official list",
+    "source_sha256": {
+      "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+      "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+      "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+      "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+    },
+    "protocol_id": "far-trans-gsb-fkn-final-433-v1",
+    "official_cohorts": [
+      "GSB",
+      "FKN"
+    ],
+    "selection_history_start": "2021-06-01",
+    "selection_min_distinct_eval_buys": 3,
+    "selection_result_sha256": "44ec5a854cea636a5ea6e02f95bdc65616ab42c515abd964cc96cfe73f8330f3"
+  },
+  "generation_settings": {
+    "protocol_sha256": "6bd2b7ef52c4e213f82537c73247e8d920ffcaa8430bff7153015ec23ea764a9",
+    "pools_sha256": "36524f4a0f77b4723bfa34e5ca7ea6c695e82d7b2b2109f3e19b01b3669a7ef2",
+    "candidate_count": 50,
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "mps",
+    "max_new_tokens": 512,
+    "history_events": 15,
+    "history_cap": "full history, halved only to fit the context budget",
+    "decoding": "greedy"
+  },
+  "generation_runtime": {
+    "model": "Qwen/Qwen3-1.7B",
+    "requested_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "resolved_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "mps",
+    "dtype": "torch.float32",
+    "torch_version": "2.15.0",
+    "transformers_version": "4.57.6",
+    "tokenizer_class": "Qwen2TokenizerFast",
+    "do_sample": false,
+    "thinking": false,
+    "context_limit": 8192
+  },
+  "generation_environment": {
+    "python": "3.13.3",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "generation_audit": {
+    "pop": {
+      "strict_fallbacks": 196,
+      "changed_by_repair": 196,
+      "history_truncated": 79,
+      "cache_hits": 2,
+      "sha256": {
+        "identity.json": "c70f6131bf70c619874990435fd2fd8a024eca29e24996057e5658b9954a0c05",
+        "generation_meta.json": "59c71015198a38a51673f3a2810959df8c45420cbd5161213ca69ab59e7f401c",
+        "responses.jsonl": "c35437c6024ef423548c8c52c38303cb8febfd83368a390c82b063579e43dae0",
+        "generations.jsonl": "cec63980eca9eda7c329633c107280e85d9a7e7add4df28723961e0154c3d4ac"
+      }
+    },
+    "own_freq_then_pop": {
+      "strict_fallbacks": 55,
+      "changed_by_repair": 53,
+      "history_truncated": 79,
+      "cache_hits": 2,
+      "sha256": {
+        "identity.json": "8420bbae626f4afa5f30bade01dba82f6af7a11a0f9c79be2cf2aa05c614b6f0",
+        "generation_meta.json": "4c4ca7ad160f393cb39e29148859e89059b7aaf91d9d8d1a514e41997e5d32d9",
+        "responses.jsonl": "7cd1014503592df9a719d32b523cc2b21dcff66639adca72dc5da5fee08396f7",
+        "generations.jsonl": "b88449ce58d0a7d94279dadcffd56d05e3c0d9d491894b21f3311bb6db848e17"
+      }
+    }
+  },
+  "controls_commit": "8877af521f0a75032df741728a5ee3c26e41a152",
+  "comparison_source_sha256": {
+    "project/evaluation/compare.py": "65695cc490abc5e231c4c9dc2220496b6b371ca632caf0428f46b8eb8be8f9bd",
+    "project/evaluation/llm_official.py": "ad839c3bd61b3a3623a13870a35f5fa1de26dee276f14e6d241fa2c23da55271",
+    "project/algorithms/rerank.py": "13f20a98aa8ec828fa401323c40b802db49fe7b0ae966299dfdebddeb6ca1195",
+    "session2-ranker/repair.py": "ebe4d403be3e081b1d43a1a03481f33589f44cec18c7ab24b1b964b2f9de33db"
+  },
+  "evaluation": {
+    "python": "3.13.3",
+    "numpy": "2.4.2",
+    "analysis_sha256": "9f5f21b28ab4c1b6af674d26e287c0596db1946c76af7fc1c35ca2dbab00b95d",
+    "evaluator_sha256": "f1d0db35c230da6630ed66a3005d1c8efd47f5bc0c5c2a2b41cbace205f76e1e",
+    "control_predictions_sha256": "08d3d06a76022c8a20275c6b3f58804a8d74fbe2d939f3ae21d9473b2db96a64",
+    "checks": "Eight instructor CLI scores and the reference gains matched within 1e-12.",
+    "predictions_sha256": {
+      "pop/initial_order_first10": "fe2db10be5149e32748bee77204852b4459b680f9d020ef91f045c84e76e5107",
+      "pop/bpr_mf": "63322725418859ee13e0ecd4df4628f3b6c87133c10fd50ec32321c05cdcd7c6",
+      "pop/llm_strict": "5de8808e0ab51465112a73bbb3b24865c06683eef548722553dffda9d2388819",
+      "pop/llm_repair": "2131b96c8510ca7af451e0492f884158e0721efee52703a55c3889b657980837",
+      "own_freq_then_pop/initial_order_first10": "852e12b600ed5ce552cd475f3fb31df8ff39662dc470fe781ee3313540e695ce",
+      "own_freq_then_pop/bpr_mf": "61ca82baac0fba7f142b14903fc61f3b27dd3a1161e3457114015b26f85f261b",
+      "own_freq_then_pop/llm_strict": "d57bec138dbc1f18e822c3f7adc52a6351d62643082793be1d56fd17752d8975",
+      "own_freq_then_pop/llm_repair": "974a48ec53f46c4cbc0d6e51b7710d42d6c1e66222fc6affe4fd1676c8e9a0fd"
+    }
+  }
+}
