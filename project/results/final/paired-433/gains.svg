@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="tit desc">
+<title id="tit">Reranking effects by candidate pool</title>
+<desc id="desc">The effect of Qwen with repair relative to the original order is larger in the popularity pool. Error bars are paired 95% confidence intervals.</desc>
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50" y="41" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="16" text-anchor="start">FAR-TRANS     /     OFFICIAL FKN COHORT     /     433 USERS</text>
+<text x="49" y="92" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="40" text-anchor="start">Where does reranking improve the top ten?</text>
+<text x="51" y="131" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="start">Change in mean nDCG@10 relative to each pool’s own initial order. Positive values favor reranking.</text>
+<line x1="50" y1="156" x2="1230" y2="156" stroke="#DAE3E9" stroke-width="1"/>
+<text x="51" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="15" text-anchor="start">RERANKER</text>
+<text x="1030" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="15" text-anchor="end">CHANGE</text>
+<text x="1227" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="15" text-anchor="end">95% PAIRED CI</text>
+<line x1="328.0" y1="206" x2="328.0" y2="544" stroke="#DAE3E9" stroke-width="1"/>
+<text x="328.0" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="17" text-anchor="middle">−0.2</text>
+<line x1="473.0" y1="206" x2="473.0" y2="544" stroke="#DAE3E9" stroke-width="1"/>
+<text x="473.0" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="17" text-anchor="middle">−0.1</text>
+<line x1="618.0" y1="206" x2="618.0" y2="544" stroke="#708497" stroke-width="2"/>
+<text x="618.0" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="17" text-anchor="middle">0</text>
+<line x1="763.0" y1="206" x2="763.0" y2="544" stroke="#DAE3E9" stroke-width="1"/>
+<text x="763.0" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="17" text-anchor="middle">+0.1</text>
+<line x1="908.0" y1="206" x2="908.0" y2="544" stroke="#DAE3E9" stroke-width="1"/>
+<text x="908.0" y="187" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="17" text-anchor="middle">+0.2</text>
+<text x="51" y="225" fill="#007C71" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="22" text-anchor="start">Popularity</text>
+<text x="68" y="269" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="20" text-anchor="start">Qwen + repair</text>
+<line x1="794.1929226318731" y1="262" x2="845.5819078744369" y2="262" stroke="#007C71" stroke-width="4"/>
+<line x1="794.1929226318731" y1="255" x2="794.1929226318731" y2="269" stroke="#007C71" stroke-width="2"/>
+<line x1="845.5819078744369" y1="255" x2="845.5819078744369" y2="269" stroke="#007C71" stroke-width="2"/>
+<circle cx="819.4893209154834" cy="262" r="7" stroke="white" stroke-width="1.5" fill="#007C71"/>
+<text x="1030" y="269" fill="#007C71" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="21" text-anchor="end">+0.1390</text>
+<text x="1227" y="269" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">[+0.1215, +0.1570]</text>
+<text x="68" y="311" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start">Qwen + strict</text>
+<line x1="715.1115946188027" y1="304" x2="758.4489713468769" y2="304" stroke="#007C71" stroke-width="4"/>
+<line x1="715.1115946188027" y1="297" x2="715.1115946188027" y2="311" stroke="#007C71" stroke-width="2"/>
+<line x1="758.4489713468769" y1="297" x2="758.4489713468769" y2="311" stroke="#007C71" stroke-width="2"/>
+<circle cx="736.4150595970962" cy="304" r="7" stroke="white" stroke-width="1.5" fill="#007C71"/>
+<text x="1030" y="311" fill="#007C71" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="21" text-anchor="end">+0.0817</text>
+<text x="1227" y="311" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">[+0.0670, +0.0969]</text>
+<text x="68" y="353" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start">BPR-MF</text>
+<line x1="707.7266861892806" y1="346" x2="754.812883917998" y2="346" stroke="#007C71" stroke-width="4"/>
+<line x1="707.7266861892806" y1="339" x2="707.7266861892806" y2="353" stroke="#007C71" stroke-width="2"/>
+<line x1="754.812883917998" y1="339" x2="754.812883917998" y2="353" stroke="#007C71" stroke-width="2"/>
+<circle cx="730.8955674628967" cy="346" r="7" stroke="white" stroke-width="1.5" fill="#007C71"/>
+<text x="1030" y="353" fill="#007C71" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="21" text-anchor="end">+0.0779</text>
+<text x="1227" y="353" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">[+0.0619, +0.0944]</text>
+<text x="51" y="406" fill="#3659B1" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="22" text-anchor="start">Purchase history first</text>
+<text x="68" y="450" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="20" text-anchor="start">Qwen + repair</text>
+<line x1="582.1890893503769" y1="443" x2="620.2626201625878" y2="443" stroke="#3659B1" stroke-width="4"/>
+<line x1="582.1890893503769" y1="436" x2="582.1890893503769" y2="450" stroke="#3659B1" stroke-width="2"/>
+<line x1="620.2626201625878" y1="436" x2="620.2626201625878" y2="450" stroke="#3659B1" stroke-width="2"/>
+<circle cx="601.3135776623774" cy="443" r="7" stroke="white" stroke-width="1.5" fill="#3659B1"/>
+<text x="1030" y="450" fill="#3659B1" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="21" text-anchor="end">−0.0115</text>
+<text x="1227" y="450" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">[−0.0247, +0.0016]</text>
+<text x="68" y="492" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start">Qwen + strict</text>
+<line x1="582.3224124960732" y1="485" x2="619.2744602862014" y2="485" stroke="#3659B1" stroke-width="4"/>
+<line x1="582.3224124960732" y1="478" x2="582.3224124960732" y2="492" stroke="#3659B1" stroke-width="2"/>
+<line x1="619.2744602862014" y1="478" x2="619.2744602862014" y2="492" stroke="#3659B1" stroke-width="2"/>
+<circle cx="600.754962754808" cy="485" r="7" stroke="white" stroke-width="1.5" fill="#3659B1"/>
+<text x="1030" y="492" fill="#3659B1" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="21" text-anchor="end">−0.0119</text>
+<text x="1227" y="492" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">[−0.0246, +0.0009]</text>
+<text x="68" y="534" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start">BPR-MF</text>
+<line x1="344.6578491827385" y1="527" x2="409.4780146029673" y2="527" stroke="#3659B1" stroke-width="4"/>
+<line x1="344.6578491827385" y1="520" x2="344.6578491827385" y2="534" stroke="#3659B1" stroke-width="2"/>
+<line x1="409.4780146029673" y1="520" x2="409.4780146029673" y2="534" stroke="#3659B1" stroke-width="2"/>
+<circle cx="377.2421409774033" cy="527" r="7" stroke="white" stroke-width="1.5" fill="#3659B1"/>
+<text x="1030" y="534" fill="#3659B1" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="21" text-anchor="end">−0.1660</text>
+<text x="1227" y="534" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="end">[−0.1885, −0.1438]</text>
+<line x1="50" y1="374" x2="1230" y2="374" stroke="#DAE3E9" stroke-width="1"/>
+<rect x="49" y="561" width="1182" height="83" rx="9" fill="#EDF5F5"/>
+<text x="67" y="593" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="21" text-anchor="start">Primary contrast</text>
+<text x="67" y="622" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="18" text-anchor="start">Qwen + repair gain on popularity minus its gain on purchase history first</text>
+<text x="1209" y="597" fill="#007C71" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="31" text-anchor="end">+0.1505</text>
+<text x="1209" y="623" fill="#142B3E" font-family="Helvetica Neue,Arial,sans-serif" font-weight="500" font-size="18" text-anchor="end">95% CI [+0.1301, +0.1707]</text>
+<text x="50" y="685" fill="#4B6175" font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" font-size="17" text-anchor="start">Each pool has 50 candidates. Intervals use 10,000 paired user bootstrap samples with seed 42.</text>
+</svg>

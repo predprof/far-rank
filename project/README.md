@@ -7,9 +7,9 @@ results live here; Session 2 and Session 3 remain unchanged homework archives.
 
 ```text
 project/
-├── algorithms/controls.py    # reuse Session 3 pools and BPR
-├── evaluation/official.py    # protocol, cache, evaluation and CSV export
-├── tests/test_official.py    # cache and complete-cohort regression checks
+├── algorithms/              # candidate pools, BPR and Qwen response policies
+├── evaluation/              # controls, generation and paired comparisons
+├── tests/                   # protocol, reranking and bootstrap checks
 ├── requirements.txt
 ├── configs/                 # reserved for later LLM configuration
 ├── scripts/                 # reserved for later experiment commands
@@ -22,8 +22,7 @@ project/
 ```
 
 Personal planning notes under `reports/planning/` and user-level artifacts stay
-local. The implementation uses two Python modules and the existing archive
-modules, rather than copying the algorithms into another implementation.
+local. The project reuses the Session 2 repair policy and Session 3 controls.
 
 ## Official protocol and paths
 
@@ -117,11 +116,17 @@ also must stay inside their saved candidates, and the initial control must
 preserve their order. Missing users are errors, never a smaller denominator.
 The primary nDCG@10 mean always includes all 433 users.
 
-The cache/settings validation follows the stronger approach already used in
-Session 2's `run_zero_shot.py`; the Session 3 cache keyed only by user ID is
-not reused. These guarantees currently cover the controls pipeline. A future
-LLM runner must additionally bind model revision, prompt and generation
-settings to its own cache.
+## Paired Qwen comparison
+
+The [paired analysis](reports/paired-433.md) compares the original candidate
+order, BPR-MF, Qwen strict and Qwen repair on the same 433 users. It includes
+the [gain chart](results/final/paired-433/gains.svg), [aggregate intervals](results/final/paired-433/metrics.json)
+and commands to reproduce the comparison from frozen responses.
+
+Relative to each pool's initial top ten, Qwen with repair changed mean
+nDCG@10 by **+0.1390** on `pop` and **−0.0115** on `own_freq_then_pop`.
+The difference in gains was **+0.1505** (paired 95% CI **[+0.1301, +0.1707]**).
+The history-first estimate is compatible with zero.
 
 ## Export one method
 
@@ -182,13 +187,12 @@ are rounded to six decimal places. Every user has nonempty official truth.
 
 All four classical scores exactly match the instructor's full-precision
 references. BPR improves the popularity and CBF initial orders, but reduces
-quality for all three history-seeded pools in this run. This does not establish
-an LLM effect; the fixed-pool LLM comparisons are still pending. No final team
-method was selected from these official scores.
+quality for all three history-seeded pools in this run. The team did not use
+these official scores to select a submission method.
 
 BPR trained on **11,936 historical users**, **785 assets** and **43,776 unique
 user-item pairs**. All 433 evaluation users were present in training, so there
-were **zero cold-user fallbacks** in every pool. No LLM inference was performed.
+were **zero cold-user fallbacks** in every pool. The controls run required no LLM inference.
 
 The original uncached run took **11.588 s** from the start of the runner to
 validated predictions for all 14 methods: **4.283 s** for input checks, data
