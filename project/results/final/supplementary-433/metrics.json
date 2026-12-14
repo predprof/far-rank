@@ -1,0 +1,122 @@
+{
+  "metric": "mean nDCG@10",
+  "users": 433,
+  "hybrid_method": "own_freq_then_pop/hybrid_strict_r50_q50",
+  "hybrid_mean": 0.5072612505458484,
+  "table_iv": {
+    "comparators": {
+      "recency": {
+        "comparator_mean": 0.5056537137634871,
+        "gain": 0.0016075367823611864,
+        "ci_low": -0.009529649581943352,
+        "ci_high": 0.012941175704175722,
+        "p_raw": 0.7795722042779573,
+        "p_holm": 0.7795722042779573
+      },
+      "qwen_strict": {
+        "comparator_mean": 0.4510592955874387,
+        "gain": 0.05620195495840967,
+        "ci_low": 0.045309859289828266,
+        "ci_high": 0.06705342517613931,
+        "p_raw": 9.99990000099999e-06,
+        "p_holm": 5.999940000599994e-05
+      },
+      "initial_h": {
+        "comparator_mean": 0.4629524247220538,
+        "gain": 0.04430882582379451,
+        "ci_low": 0.030189035106554563,
+        "ci_high": 0.058295665528568234,
+        "p_raw": 9.99990000099999e-06,
+        "p_holm": 5.999940000599994e-05
+      },
+      "bpr_mf": {
+        "comparator_mean": 0.2969125219478492,
+        "gain": 0.21034872859799916,
+        "ci_low": 0.18638661833018214,
+        "ci_high": 0.2345361148731091,
+        "p_raw": 9.99990000099999e-06,
+        "p_holm": 5.999940000599994e-05
+      },
+      "latest_buy": {
+        "comparator_mean": 0.5017324973355878,
+        "gain": 0.005528753210260567,
+        "ci_low": -0.006368550582104731,
+        "ci_high": 0.017638458651406962,
+        "p_raw": 0.37032629673703266,
+        "p_holm": 0.7406525934740653
+      },
+      "latest_buy_or_sell": {
+        "comparator_mean": 0.4875304836369749,
+        "gain": 0.01973076690887348,
+        "ci_low": 0.005398627377955863,
+        "ci_high": 0.0339092227370089,
+        "p_raw": 0.006179938200617994,
+        "p_holm": 0.01853981460185398
+      }
+    },
+    "note": "p_raw: two-sided sign-flip permutation, 100000 draws seed 42; p_holm: Holm step-down over these six tests."
+  },
+  "table_v": {
+    "reachability": {
+      "pop": {
+        "total_pairs": 2374,
+        "reachable_pairs": 1665,
+        "reachable_share": 0.7013479359730412,
+        "users_no_reachable": 11,
+        "oracle_mean": 0.815060712712064
+      },
+      "own_freq_then_pop": {
+        "total_pairs": 2374,
+        "reachable_pairs": 1963,
+        "reachable_share": 0.8268744734625105,
+        "users_no_reachable": 1,
+        "oracle_mean": 0.8903772500293069
+      }
+    },
+    "repeat_vs_new_gain": {
+      "pop": {
+        "wins": 295,
+        "ties": 79,
+        "losses": 59,
+        "gain_from_repeat_purchases": 0.15095467117925793,
+        "gain_from_new_purchases": -0.011996518823752111
+      },
+      "own_freq_then_pop": {
+        "wins": 138,
+        "ties": 131,
+        "losses": 164,
+        "gain_from_repeat_purchases": -0.011087163960734956,
+        "gain_from_new_purchases": -0.00042071351348750254
+      }
+    },
+    "total_target_pairs": 2374
+  },
+  "table_vi": {
+    "n_users": 16,
+    "pools": {
+      "pop": {
+        "n_users": 16,
+        "initial_mean": 0.09322268524331236,
+        "bpr_mf_mean": 0.2862850513546747,
+        "repair_mean": 0.10395567592112262,
+        "mean": -0.18232937543355207,
+        "ci_low": -0.3827824937570984,
+        "ci_high": 0.02797342338915208
+      },
+      "own_freq_then_pop": {
+        "n_users": 16,
+        "initial_mean": 0.22365870661389303,
+        "bpr_mf_mean": 0.2914566776862572,
+        "repair_mean": 0.12636449965512858,
+        "mean": -0.1650921780311286,
+        "ci_low": -0.3293435345800163,
+        "ci_high": -0.03246936419264318
+      }
+    }
+  },
+  "sources": {
+    "controls_commit": "c192dc3639917bf0130f85323b9cb197c8b4beaa",
+    "pop_sha256": "c35437c6024ef423548c8c52c38303cb8febfd83368a390c82b063579e43dae0",
+    "own_sha256": "7cd1014503592df9a719d32b523cc2b21dcff66639adca72dc5da5fee08396f7"
+  }
+}
