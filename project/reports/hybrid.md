@@ -136,3 +136,32 @@ The second stage verifies the development choice and component hashes before
 writing `project/results/local/hybrid-433/predictions.csv`. The unmodified
 evaluator writes its result through the runner to the adjacent `predictions.json`.
 Both files and the D300 per-user rankings stay in ignored local directories.
+
+## Review follow-up: non-LLM controls and a repair validity audit
+
+[`project/evaluation/review_followup.py`](../evaluation/review_followup.py)
+answers three questions raised by review of an earlier draft, from the same
+validated inputs as above:
+
+- Does the P-versus-H asymmetry already appear without any language model?
+  Recency alone gains 0.2604 over the initial order on P but only 0.0427 on H
+  (difference 0.2177, 95% CI [0.1932, 0.2421]) -- comparable to Qwen's own
+  0.1505, so part of the primary contrast is not LLM-specific.
+- What does a no-Qwen fusion control score? Fusing Recency with the pool's
+  own unranked order at the selected hybrid's weight scores 0.512733,
+  *above* both Recency alone (0.505654) and the real hybrid (0.507261); the
+  hybrid's gain over this control is -0.0055 (95% CI [-0.0138, 0.0027]).
+- How much of Repair's gain over Strict is fallback recovery versus revision
+  of an already-valid response? On P, Repair leaves all 237 valid Strict
+  responses unchanged. On H, it changes exactly 2 of 378 (one improved or
+  tied, one degraded).
+
+Run with the same `--pop`/`--own` arguments as `paired_comparison.py`:
+
+```bash
+PYTHONHASHSEED=42 python3 -B -m project.evaluation.review_followup \
+  --package-dir ../FAR_Trans_GSB_FKN_Final_433_v2 --data-dir ../FAR-Trans \
+  --run-dir project/results/local/controls-433
+```
+
+Full results: [`project/results/final/review-followup-433/metrics.md`](../results/final/review-followup-433/metrics.md).
