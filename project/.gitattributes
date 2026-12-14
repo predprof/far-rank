@@ -1,0 +1,2 @@
+# Preserve the submitted CSV's CRLF bytes and the evaluator's SHA-256 across checkouts.
+results/final/hybrid-433/predictions.csv -text whitespace=cr-at-eol

@@ -3,6 +3,10 @@
 Alina and Arman's final-project workspace. All new code, documentation and
 results live here; Session 2 and Session 3 remain unchanged homework archives.
 
+**Final team submission** — [predictions.csv](results/final/hybrid-433/predictions.csv)
+contains ten recommendations per official user from the 50/50 Recency and
+Qwen Strict hybrid. See [reproduction and validation](#reproduce-the-final-predictions).
+
 ## Layout
 
 ```text
@@ -16,13 +20,14 @@ project/
 ├── reports/                 # paper and presentation
 └── results/
     ├── development/         # development experiments only
-    ├── final/               # official aggregate results and run metadata
+    ├── final/               # official results, metadata and the team CSV
     ├── validation/          # instructor's reference-score summary
     └── local/               # ignored: candidates, caches and user-level CSVs
 ```
 
-Personal planning notes under `reports/planning/` and user-level artifacts stay
-local. The project reuses the Session 2 repair policy and Session 3 controls.
+Only the final team CSV includes user-level rankings in Git. Raw outputs,
+intermediate predictions and personal planning notes stay local. The project
+reuses the Session 2 repair policy and Session 3 controls.
 
 ## Official protocol and paths
 
@@ -138,20 +143,38 @@ nDCG@10 by **+0.1390** on `pop` and **−0.0115** on `own_freq_then_pop`.
 The difference in gains was **+0.1505** (paired 95% CI **[+0.1301, +0.1707]**).
 The history-first estimate is compatible with zero.
 
-## Export one method
+## Reproduce the final predictions
 
-The multi-method local CSV is for comparison, not submission. After the team
-has selected a method from development evidence, repeat the run command with
-`--export-method '<pool>/initial_order_first10'` or another supported method.
-This writes `project/results/local/controls-433/submission/predictions.csv`
-with one method, the header `method,user_id,rank,ISIN` and **4,330 data rows**.
-Validate that exact file with the instructor's standalone command:
+The [hybrid implementation at ac692d4](https://github.com/predprof/far-rank/tree/ac692d4a2cb3022a075aec16171fb83122877be5)
+produced the final rankings.
+Run the [controls](#reproduce-the-controls), then the [generation command](reports/paired-433.md#regenerate-the-two-inputs-if-needed)
+with `own_freq_then_pop` alone. Qwen3-1.7B uses greedy FP32 generation, thinking
+disabled and revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`. We used
+Python 3.13.3, PyTorch 2.15.0 and Transformers 4.57.6 on Apple MPS for Qwen.
+Use Python 3.13.7 and NumPy 2.4.6 to combine the saved lists. With the committed
+[June selection](results/development/hybrid-d300/metrics.json) the development archive
+is optional. See the [hybrid report](reports/hybrid.md#reproduction) for all inputs.
+
+Strict rejected 55 outputs (16 out-of-pool, 39 duplicates). For these users
+the second list was the original top ten. All 433 users still received the
+equal-weight combination with Recency. Run from the repository root. Compare the rebuilt CSV with the submission,
+then score the submission using the unmodified FKN v2 evaluator.
 
 ```bash
-.venv/bin/python ../FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py \
+PYTHONHASHSEED=42 python3 -B -m project.evaluation.hybrid official \
+  --package-dir ../FAR_Trans_GSB_FKN_Final_433_v2 --data-dir ../FAR-Trans \
+  --run-dir project/results/local/controls-433
+cmp project/results/local/hybrid-433/predictions.csv project/results/final/hybrid-433/predictions.csv
+python3 -B ../FAR_Trans_GSB_FKN_Final_433_v2/fkn_final_evaluate.py \
   --data-dir ../FAR-Trans \
-  --predictions project/results/local/controls-433/submission/predictions.csv
+  --predictions project/results/final/hybrid-433/predictions.csv
 ```
+
+The [submission CSV](results/final/hybrid-433/predictions.csv) covers all 433 official users.
+It contains only `own_freq_then_pop/hybrid_strict_r50_q50`, with the header
+`method,user_id,rank,ISIN` and 4,330 data rows. The validated SHA-256 is
+`1d7180e9b844df1f07784561cf902d6df0617229cb45bc1dde1021b8efdb09d3`.
+The evaluator returned mean nDCG@10 of **0.507261**. The [full-precision score and checksum](results/final/hybrid-433/metrics.json) accompany this CSV.
 
 ## Checks
 

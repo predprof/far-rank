@@ -1,6 +1,8 @@
 # Local experiment artifacts; aggregate metrics and manifests may be versioned.
 results/local/
 results/**/predictions.csv
+# Only the single course submission is tracked.
+!/results/final/hybrid-433/predictions.csv
 
 # Personal planning notes stay local.
 /reports/planning/
