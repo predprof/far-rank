@@ -27,7 +27,7 @@ for Financial Asset Recommendation}
 When investors repeatedly buy the same assets, the benefit of a language model may depend on how much purchase history the initial ranking already reflects.
 We evaluated Qwen3-1.7B on 433 FAR-Trans buyers by comparing its top ten recommendations with the original order of two 50-asset candidate lists per buyer.
 After output repair, mean nDCG@10 increased by 0.1390 for global popularity and decreased by 0.0115 for a history-first ranking, a paired difference of 0.1505 (95\% confidence interval 0.1301 to 0.1707) driven by repeat purchases.
-In an exploratory analysis, an equal-weight combination of Qwen and purchase recency scored 0.507261, with no statistically significant improvement over recency alone (0.505654) or over a no-Qwen control that fuses recency with the unranked candidate order instead (0.512733).
+In an exploratory analysis, an equal-weight combination of Qwen and purchase recency scored 0.507261, with no statistically significant improvement over recency alone (0.505654) or over a no-Qwen control that fuses recency with the history-first initial order instead (0.512733).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -67,7 +67,7 @@ P ranks assets by decreasing number of distinct past buyers. H orders a buyer's 
 
 \lead{Recency.}We traverse the purchase events visible to Qwen in reverse chronological order, breaking same-day ties by descending ISIN. We then add assets by decreasing visible purchase count, followed by the initial ranking. We skip duplicates and assets outside the candidate list.
 
-\lead{Rank fusion.}Each list assigns $b(r)=11-r$ points to an asset at rank $r\leq 10$ and zero to absent assets. We rank all 50 candidates by $w b_{\mathrm{Recency}}+(1-w)b_{\mathrm{Qwen}}$ and retain the top ten, breaking ties by initial rank. If Strict rejects a response, the original top ten supply the Qwen component. As a no-Qwen ablation, we also fuse Recency with the pool's own unranked order in place of the Qwen component, at the same weight, to isolate what Qwen contributes beyond the fusion rule itself.
+\lead{Rank fusion.}Each list assigns $b(r)=11-r$ points to an asset at rank $r\leq 10$ and zero to absent assets. We rank all 50 candidates by $w b_{\mathrm{Recency}}+(1-w)b_{\mathrm{Qwen}}$ and retain the top ten, breaking ties by initial rank. If Strict rejects a response, the original top ten supply the Qwen component. As a no-Qwen ablation, we also fuse Recency with the pool's own initial order -- already a meaningful ranking, not an unranked list -- in place of the Qwen component, at the same weight, to isolate what Qwen contributes beyond the fusion rule itself.
 
 \subsection{Metric and Paired Comparison}
 Let $T_u$ be the set of distinct eligible assets purchased by user $u$ in the evaluation window, and $a_{u,r}$ the asset at rank $r$. With $w_r=1/\log_2(r+1)$ and $W(n)=\sum_{r=1}^{\min(10,n)} w_r$, the binary \metric{} for a nonempty target set is
@@ -250,9 +250,10 @@ Latest Buy or Sell & 0.487530 & $+0.0197$ & $[0.0057,0.0337]$ & $0.017$\\
 \end{table}
 
 \subsection{Hybrid Ranking and Component Ablations}
+\label{sec:hybrid-ablations}
 On the 433 buyers the hybrid scored 0.507261 (95\% CI $[0.4809,0.5333]$). Adding Recency to Strict improved the mean by 0.056202 ($p_{\rm Holm}<0.001$). Adding Strict to Recency yielded only $+0.001608$ (95\% CI $[-0.009530,0.012941]$, $p_{\rm Holm}=0.780$). This comparison includes all 55 Strict fallbacks. Relative to Recency, the hybrid improved the score for 170 buyers, tied for 82 and lowered it for 181. More buyers were harmed than helped. The mean improvement among the 170 gainers was $+0.1040$ and the mean reduction among the 181 losers was $-0.0939$, so the positive mean rests on the size of the gains rather than their frequency (Fig.~\ref{fig:winloss}). No buyer moved by more than 0.46 in either direction.
 
-A no-Qwen fusion control -- Recency combined with H's own unranked order at the same $w=0.5$, with no model call -- scores 0.512733, above both Recency alone and the real hybrid. The real hybrid's gain over this control is $-0.0055$ (95\% CI $[-0.0138,0.0027]$), and the control's own gain over Recency alone is $+0.0071$ (95\% CI $[-0.0055,0.0200]$): the data are compatible with Qwen contributing nothing beyond the fusion rule itself on this pool. This control was not part of the June selection and is exploratory, like the hybrid it tests. The same asymmetry between P and H already appears without any language model: Recency alone gains $0.2604$ (95\% CI $[0.2349,0.2860]$) over the initial order on P but only $0.0427$ (95\% CI $[0.0242,0.0611]$) on H, a difference of $0.2177$ (95\% CI $[0.1932,0.2421]$) comparable in size to Qwen's own $0.1505$. Part of the primary contrast therefore reflects how the two initial orders interact with any reranker, not a property unique to language models.
+A no-Qwen fusion control -- Recency combined with H's own initial order, itself a meaningful ranking rather than an unranked list, at the same $w=0.5$ and with no model call -- scores 0.512733, above both Recency alone and the real hybrid. The real hybrid's gain over this control is $-0.0055$ (95\% CI $[-0.0138,0.0027]$), and the control's own gain over Recency alone is $+0.0071$ (95\% CI $[-0.0055,0.0200]$): the data are compatible with Qwen contributing nothing beyond the fusion rule itself on this pool. This control was not part of the June selection and is exploratory, like the hybrid it tests. The same asymmetry between P and H already appears without any language model: Recency alone gains $0.2604$ (95\% CI $[0.2349,0.2860]$) over the initial order on P but only $0.0427$ (95\% CI $[0.0242,0.0611]$) on H, a difference of $0.2177$ (95\% CI $[0.1932,0.2421]$) comparable in size to Qwen's own $0.1505$. Part of the primary contrast therefore reflects how the two initial orders interact with any reranker, not a property unique to language models.
 
 \begin{figure}[!t]
 \centering
@@ -333,7 +334,7 @@ Across five candidate pools, the baseline experiments took 4.28\,s for preproces
 
 \subsection{Reproducibility}
 \label{sec:repro}
-The two candidate policies were generated on separate Apple-silicon machines using the same model revision, precision, decoding settings and candidate file, with the candidate file bound to the controls run by its SHA-256 digest. Replaying the frozen hybrid from either set of recorded responses reproduces the same ranking for every buyer and a mean \metric{} of 0.5072612505458484, identical in all recorded digits. The per-response files differ only in recorded timings, so greedy decoding reproduced across hardware in this configuration. Rebuilding the Recency component additionally recomputes each prompt from pre-cutoff data and compares it with the stored prompt digest, which ensures that the diagnostic ranks the exact input the model received.
+Two distinct claims. \emph{Independent generation:} the two pools were generated on two Apple-silicon machines with the same model revision, precision and decoding settings and the same SHA-256-bound candidate file; for the history-first pool both machines generated independently, and all 433 raw responses are character-for-character identical between them, so greedy decoding reproduced exactly, not only in aggregate. \emph{Downstream replay:} scoring the frozen hybrid from either machine's saved responses gives the same ranking for every buyer and a mean \metric{} of 0.5072612505458484 -- a weaker claim than the first, since it would hold even if the raw responses had differed. Rebuilding Recency additionally recomputes each prompt from pre-cutoff data and checks it against the stored prompt digest, confirming the diagnostic ranks the exact input the model received.
 
 \section{Discussion}
 \subsection{Failure Cases}
@@ -368,14 +369,14 @@ Hybrid & 2&1&42&8&44&4&14&7&36&39 & 0.0000\\
 \lead{Fusion failure.}Table~\ref{tab:trace} shows a valid Qwen response for which fusion removed a Recency hit and reduced the score. Both rankings included target 24. Its ranks 7 and 10 gave it $(4+1)/2=2.5$ points. Candidate 39 appeared only at rank 5 in Recency but earned $6/2=3$ points, enough for the final slot. Target 22 earned one point. The hybrid missed every target despite hits in both component rankings.
 
 \subsection{Limitations}
-Selection on future purchase activity restricts the results to active buyers. The two candidate policies vary both membership and presentation order, so the observed difference cannot isolate position effects. BPR-MF and Qwen also use different features. We measure purchase relevance, which provides no evidence about investment suitability or returns.
+Selection on future purchase activity restricts the results to active buyers; this retrospective cohort is not identifiable from information available at the time a recommendation would actually be made. The two candidate policies vary both membership and presentation order, so the observed difference cannot isolate position effects; Recency's own larger P-versus-H asymmetry (\S\ref{sec:hybrid-ablations}) indicates this is not specific to Qwen. BPR-MF and Qwen also use different features. We measure purchase relevance, which provides no evidence about investment suitability or returns.
 
 The intervals reflect variation across buyers within one time window and one set of model responses. Holm's adjustment covers six hybrid comparisons. It does not account for development selection or the earlier inspection of evaluation results that motivated fusion.
 
 \section{Conclusion}
 Qwen improved the popularity ranking mainly by promoting assets that customers bought again. When the initial ranking already prioritized frequent purchases, the estimated gain was close to zero. This distinction matters because the history-first policy achieved the higher absolute score after reranking.
 
-The equal-weight hybrid selected on June data achieved the highest observed mean among the methods in Table III, but a no-Qwen control that fuses Recency with the unranked order instead scored higher still, and the hybrid's advantage over that control, and over purchase recency alone, was small and statistically inconclusive both times. Part of the headline P-versus-H asymmetry already appears from Recency alone, without any language model. A prospective comparison across later time windows, and against the no-Qwen control, could establish whether any advantage from adding Qwen persists and warrants its additional inference cost.
+The equal-weight hybrid selected on June data achieved the highest observed mean among the methods in Table III, but a no-Qwen control that fuses Recency with H's own initial order instead scored higher still, and the hybrid's advantage over that control, and over purchase recency alone, was small and statistically inconclusive both times. Part of the headline P-versus-H asymmetry already appears from Recency alone, without any language model. A prospective comparison across later time windows, and against the no-Qwen control, could establish whether any advantage from adding Qwen persists and warrants its additional inference cost.
 
 \section*{Author Contributions}
 Alina Raimova evaluated the alias and encoder variants, implemented the baselines for the evaluation cohort, verified the paired analysis and evaluated rank fusion. Arman Malkhasyan implemented the candidate selection policies, BPR-MF, output repair, Qwen inference and the paired comparison.
@@ -385,7 +386,7 @@ The authors used OpenAI Codex for literature search, statistical analysis, progr
 
 \section*{AI Review}
 This paper was reviewed by paperreview.ai (Stanford ML Group); the review is
-available at \url{https://paperreview.ai/review?token=jjFv8lwpjPoiDYtaX45sCG0ZoJ5RIezK3wVRYHM-kTw}.
+available at \url{https://paperreview.ai/review?token=uo_Kgh8rPW0oYVgZI8rjxDQqtwhzlqk2bGjyWueZZ8k}.
 
 \begin{thebibliography}{9}
 
