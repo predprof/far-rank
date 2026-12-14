@@ -1,0 +1,417 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{cite,booktabs,microtype}
+\usepackage{tikz,balance}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Language Model Reranking and Rank Fusion for Financial Asset Recommendation},
+  pdfauthor={Alina Raimova and Arman Malkhasyan},
+  pdfsubject={An empirical study of repeat purchases and ranking on FAR-Trans},
+  pdfkeywords={financial asset recommendation, language models, reranking, rank fusion, repeat purchases},
+  pdflang={en}}
+\newcommand{\lead}[1]{\textit{#1}\enspace}
+\newcommand{\metric}{nDCG@10}
+\newcommand{\hit}[1]{\textbf{#1}}
+\hyphenation{re-com-men-da-tion re-com-men-da-tions re-rank-ing}
+\begin{document}
+\title{Language Model Reranking and Rank Fusion\\
+for Financial Asset Recommendation}
+\author{\IEEEauthorblockN{Alina Raimova and Arman Malkhasyan}
+\IEEEauthorblockA{HSE University}}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\begin{abstract}
+When investors repeatedly buy the same assets, the benefit of a language model may depend on how much purchase history the initial ranking already reflects.
+We evaluated Qwen3-1.7B on 433 FAR-Trans buyers by comparing its top ten recommendations with the original order of two 50-asset candidate lists per buyer.
+After output repair, mean nDCG@10 increased by 0.1390 for global popularity and decreased by 0.0115 for a history-first ranking, a paired difference of 0.1505 (95\% confidence interval 0.1301 to 0.1707) driven by repeat purchases.
+In an exploratory analysis, an equal-weight combination of Qwen and purchase recency scored 0.507261, with no statistically significant improvement over recency alone (0.505654) or over a no-Qwen control that fuses recency with the unranked candidate order instead (0.512733).
+\end{abstract}
+
+\begin{IEEEkeywords}
+financial asset recommendation, language models, reranking, rank fusion, repeat purchases
+\end{IEEEkeywords}
+
+\section{Introduction}
+Investors often return to assets they have purchased before. A recommender can use this pattern when it selects candidates, when it ranks them, or at both stages. For example, a reranker that promotes a frequently purchased fund may substantially improve a global popularity ranking. The same decision adds little if the fund already appears first.
+
+This dependence complicates the evaluation of large language models (LLMs) as rerankers. A high final score can reflect the quality of the input list. We therefore measure the change in normalized discounted cumulative gain at rank ten (\metric{}) relative to the exact order presented to the model.
+
+\lead{Research question.}Does Qwen with output repair improve \metric{} more when candidates follow global popularity (P) than when each buyer's most frequently purchased assets appear first (H)?
+
+\lead{Hypothesis.}We expect a larger gain on P because H already prioritizes repeat purchases. Let $\Delta_P$ and $\Delta_H$ denote the mean changes from the two initial rankings. We hypothesize that $D=\Delta_P-\Delta_H>0$. We require the lower bound of the paired 95\% confidence interval for $D$ to exceed zero.
+
+Using transaction histories from FAR-Trans~\cite{far}, we evaluate both policies for the same buyers, separate the contributions of repeat and first-time purchases, and isolate the effect of output repair by processing each response twice. We then examine whether combining Qwen with a simple ranking by purchase recency improves on either component alone.
+
+\section{Related Work}
+\lead{Financial asset recommendation.}Sanz-Cruzado et al.~\cite{far} evaluate eleven methods on FAR-Trans over six-month horizons. Their evaluation excludes repeat purchases of assets acquired during training. We retain repeat purchases and measure how much they contribute to ranking gains. Unno et al.~\cite{unno} examine the trade-off between purchase relevance and portfolio performance. Our outcome is purchase relevance.
+
+\lead{Repeat purchases.}Li et al.~\cite{li} distinguish repeat purchases from exploration in next-basket prediction. Their GP-TopFreq baseline prioritizes a customer's most frequent items and fills the remaining slots with globally popular items. We adapt this rule to generate H, measuring popularity by the number of distinct buyers.
+
+\lead{Language model reranking.}Hou et al.~\cite{hou} show that item popularity and position in a prompt influence zero-shot ranking. Their model outperforms matrix factorization on MovieLens-1M but trails it on Games. Wang~\cite{wang} shows that inserting the target into a candidate list can inflate scores. We retain naturally retrieved lists, including those containing no target, and compare the gains over two initial rankings.
+
+\lead{Rank fusion.}Dwork et al.~\cite{borda} discuss Borda aggregation for partial rankings. We apply a weighted variant to the top ten recommendations from each of two methods. Comparing the combined ranking with each component isolates its incremental benefit.
+
+\section{Methods}
+\subsection{Candidate Selection}
+P ranks assets by decreasing number of distinct past buyers. H orders a buyer's past purchases by decreasing frequency and fills the remaining positions from P. Both policies break ties by ascending asset identifier (ISIN), remove duplicates and retain 50 assets. Within each policy, all rerankers receive the same ordered list. The control returns positions 1--10 unchanged.
+
+\subsection{Ranking Models}
+\lead{Matrix factorization.}We train a single model for both pools using Bayesian Personalized Ranking (BPR-MF)~\cite{bpr}. For each update we sample a buyer, one of their purchased assets and a uniformly sampled unpurchased asset. We use 32 factors, 10 epochs, a learning rate of 0.05, regularization of 0.01 and seed 42. A buyer--asset dot product determines rank.
+
+\lead{Language model.}We prompt frozen Qwen3-1.7B~\cite{qwen} to return ten distinct candidate ISINs in a JSON array. The prompt includes customer type, risk level, investment capacity, asset metadata, purchase counts and up to 15 recent purchases in chronological order. We reserve 512 of 8,192 tokens for greedy decoding with thinking disabled. If the prompt exceeds the budget, we halve the list of purchase counts until it fits, keeping the most frequent assets. All 50 candidates remain visible.
+
+\lead{Output handling.}We apply two policies to each response. \emph{Strict} accepts a JSON array of ten distinct candidate identifiers and otherwise returns the original top ten. \emph{Repair} extracts codes that start with two uppercase letters followed by ten alphanumeric characters and match a candidate. It keeps first occurrences in generation order and fills any gaps from the initial ranking. Neither policy repeats inference.
+
+\lead{Recency.}We traverse the purchase events visible to Qwen in reverse chronological order, breaking same-day ties by descending ISIN. We then add assets by decreasing visible purchase count, followed by the initial ranking. We skip duplicates and assets outside the candidate list.
+
+\lead{Rank fusion.}Each list assigns $b(r)=11-r$ points to an asset at rank $r\leq 10$ and zero to absent assets. We rank all 50 candidates by $w b_{\mathrm{Recency}}+(1-w)b_{\mathrm{Qwen}}$ and retain the top ten, breaking ties by initial rank. If Strict rejects a response, the original top ten supply the Qwen component. As a no-Qwen ablation, we also fuse Recency with the pool's own unranked order in place of the Qwen component, at the same weight, to isolate what Qwen contributes beyond the fusion rule itself.
+
+\subsection{Metric and Paired Comparison}
+Let $T_u$ be the set of distinct eligible assets purchased by user $u$ in the evaluation window, and $a_{u,r}$ the asset at rank $r$. With $w_r=1/\log_2(r+1)$ and $W(n)=\sum_{r=1}^{\min(10,n)} w_r$, the binary \metric{} for a nonempty target set is
+\begin{equation}
+s_u = \frac{\sum_{r=1}^{10}w_r\,\mathbf{1}[a_{u,r}\in T_u]}{W(|T_u|)}.
+\label{eq:ndcg}
+\end{equation}
+Users with no targets receive zero. All users, including those with fallback outputs, receive equal weight. For pool $p$, let $g_{up}=s^{\mathrm{repair}}_{up}-s^{\mathrm{initial}}_{up}$. The primary estimate is
+\begin{equation}
+D=\frac{1}{433}\sum_{u=1}^{433}(g_{uP}-g_{uH}).
+\label{eq:paired}
+\end{equation}
+For each cohort we resample users with replacement 10,000 times at the original sample size, keeping all scores for a user together (NumPy seed 42). We report pointwise 95\% percentile intervals. Only $D$ is primary.
+
+For the six hybrid comparisons in the evaluation cohort, we also test whether method labels are exchangeable within users. We randomly swap each pair with probability $1/2$ in 100,000 draws (seed 42). For $k$ absolute mean differences at least as large as observed, the two-sided $p$ is $(k+1)/100001$. We apply Holm's correction~\cite{holm} across these six tests at $\alpha=0.05$.
+
+\section{Experimental Design}
+\subsection{Data and Temporal Splits}
+Our task was to predict the set of assets each customer would buy during a fixed window. At each cutoff we retained assets with metadata and a positive prior closing price. We removed duplicate transactions and reconstructed initial positions with negative transaction identifiers, consistently from purchase counts, the Recency ranking, BPR-MF training pairs and the future-purchase labels alike, not only from model training. All model inputs preceded the cutoff. Repeat purchases remained eligible.
+
+\lead{Development cohort.}We sorted customers with prior purchases by hashed identifier (SHA-256, seed 42) and selected the first 300. On June 1, 2021, 767 assets were eligible. Only 38 customers bought an eligible asset in June. The other 262 contributed zero to the mean. Qwen ran on CPU in FP32. Strict reverted to the initial ranking for 54 users on P and 75 on H, including three generation failures per pool.
+
+\lead{Evaluation cohort.}We included 433 customers who bought at least one eligible asset in June--August 2021 and at least three distinct eligible assets from September 1 through October 30, 2021. At the start of this 60-day window, 785 assets were eligible. BPR-MF used 43,776 distinct pre-cutoff buyer--asset pairs from 11,936 customers. Qwen ran on Apple MPS in FP32 with PyTorch 2.15.0 and Transformers 4.57.6. Across 866 prompts, only the candidate list varied within each buyer. We truncated the list of purchase counts for 79 buyers per pool.
+
+\lead{Context budget.}The prompt grows with the number of distinct assets a buyer has purchased, and the supplied template caps recent events but not purchase counts. At full history, 79 of 433 prompts per pool exceeded the 7,680 tokens left after reserving the decoding allowance, the longest reaching 15,868 tokens. Discarding these buyers would have changed the cohort between methods, and returning the initial top ten for them would have made 18.2\% of the evaluation identical to the control by construction. We therefore halved the list of purchase counts until each prompt fitted, recorded the retained length for every buyer, and kept all 50 candidates visible throughout (Table~\ref{tab:budget}).
+
+\begin{table}[!t]
+\caption{Context Budget and Generation Cost per Candidate Policy}
+\label{tab:budget}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Popularity (P) & History first (H)\\
+\midrule
+Prompts truncated to fit & 79 & 79\\
+Median prompt length (tokens) & 6,549 & 6,535\\
+Maximum prompt length (tokens) & 7,680 & 7,626\\
+Input tokens & 2,810,096 & 2,802,305\\
+Generated tokens & 61,933 & 61,933\\
+Generation time (minutes) & 90.3 & 162.3\\
+Strict fallbacks & 196 & 55\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Lengths are measured after truncation, so the maxima fall at or below the 7,680-token input budget. Both policies issue 433 prompts of 50 candidates each. P and H were generated on two different Apple-silicon machines with identical model, revision and decoding settings; only the generation time is hardware-dependent, confirmed in \S\ref{sec:repro}.}
+\end{table}
+
+\subsection{Development Experiments and Model Selection}
+In June, Qwen with repair gained 0.0107 on P and lost 0.0002 on H relative to the initial rankings. This observation motivated our primary hypothesis. In a separate experiment using aliases and bfloat16 weights on MLX, Qwen scored 0.0282 on content-based candidates versus 0.0369 for BPR-MF. Adding Qwen paraphrases to TF-IDF retrieval increased its score from 0.0443 to 0.0453.
+
+\begin{table}[!t]
+\caption{Mean nDCG@10 for 16 Hybrids on the June Cohort}
+\label{tab:dev}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Weights & \multicolumn{2}{c}{Popularity (P)} & \multicolumn{2}{c}{History first (H)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+R / Q & Strict & Repair & Strict & Repair\\
+\midrule
+90 / 10 & 0.041732 & 0.041758 & 0.051050 & 0.051050\\
+70 / 30 & 0.040956 & 0.041755 & 0.051023 & 0.051023\\
+50 / 50 & 0.038531 & 0.039731 & \textbf{0.052519} & 0.052288\\
+30 / 70 & 0.038849 & 0.040479 & 0.052078 & 0.051701\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize R / Q denotes the percentage weights for Recency and Qwen. Bold marks the highest mean across 300 buyers. Selection used unrounded scores.}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize]
+\draw[black!20,line width=.3pt] (0,0)--(205,0);
+\foreach \y/\lab in {0/{.035},25/{.040},50/{.045},75/{.050},90/{.053}}{
+  \draw[black!20,line width=.3pt] (0,\y)--(205,\y);
+  \node[anchor=east,inner sep=1.5pt] at (-1,\y) {$\lab$};}
+\draw[black,line width=.5pt] (0,-4)--(0,92);
+\foreach \x/\lab in {0/0,60/30,100/50,140/70,180/90,200/100}{
+  \node[anchor=north,inner sep=1.5pt] at (\x,-4) {\lab};}
+\node[anchor=north,inner sep=10pt] at (102,-4) {Recency weight $w$ (\%)};
+% History first, strict (selected) and repair
+\draw[line width=1.0pt] (0,81.7)--(60,85.4)--(100,87.6)--(140,80.1)--(180,80.2)--(200,80.5);
+\draw[line width=.7pt,densely dashed] (0,78.3)--(60,83.5)--(100,86.4)--(140,80.1)--(180,80.2)--(200,80.5);
+\fill (100,87.6) circle (2.4pt);
+\draw (100,87.6) circle (4.2pt);
+% Popularity, strict and repair
+\draw[line width=1.0pt,black!55] (0,4.2)--(60,19.2)--(100,17.7)--(140,29.8)--(180,33.7)--(200,33.3);
+\draw[line width=.7pt,densely dashed,black!55] (0,16.6)--(60,27.4)--(100,23.7)--(140,33.8)--(180,33.8)--(200,33.3);
+\node[anchor=west,inner sep=2pt,font=\scriptsize] at (143,88) {H, strict};
+\node[anchor=west,inner sep=2pt,font=\scriptsize] at (143,74) {H, repair};
+\node[anchor=west,inner sep=2pt,font=\scriptsize,black!55] at (143,41) {P, strict};
+\node[anchor=west,inner sep=2pt,font=\scriptsize,black!55] at (143,22) {P, repair};
+\end{tikzpicture}
+\caption{Development \metric{} against the Recency weight for both candidate policies and both output policies. The circled point marks the selected configuration. On H the optimum is interior; on P the mean falls as Qwen receives more weight.}
+\label{fig:devgrid}
+\end{figure}
+
+We explored rank fusion after examining the September--October reranking and Recency results. We used June data alone to choose among two pools, two output policies and four weights (Table~\ref{tab:dev}, Fig.~\ref{fig:devgrid}). The final hybrid combined Recency and Qwen Strict on H at $w=0.5$. We evaluated only this configuration on the September--October cohort.
+
+The June mean was 0.052519 for the selected hybrid, 0.051107 for Recency, 0.051337 for Strict and 0.051991 for Latest Buy or Sell, the strongest classical baseline. The paired gains were $+0.0014$ over Recency ($[-0.0041,0.0076]$), $+0.0012$ over Strict ($[-0.0052,0.0079]$) and $+0.0005$ over Latest Buy or Sell ($[-0.0073,0.0083]$). All three intervals include zero even before accounting for model selection.
+
+\section{Results}
+\subsection{Reranking Gains by Candidate Policy}
+\begin{table}[!t]
+\caption{Mean nDCG@10 for 433 Buyers in September--October}
+\label{tab:main}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Ranking policy & Popularity (P) & History first (H)\\
+\midrule
+Initial top ten & 0.216381 & 0.462952\\
+BPR-MF & 0.294240 & 0.296913\\
+Qwen, strict & 0.298046 & 0.451059\\
+Qwen, repair & 0.355339 & 0.451445\\
+\midrule
+Recency & 0.476785 & 0.505654\\
+\textbf{Final hybrid} & \textemdash & \textbf{0.507261}\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Each column holds the ordered candidate list fixed for each buyer. The first four rows form the primary experiment. The dash denotes a hybrid configuration excluded by development selection.}
+\end{table}
+
+Qwen with repair improved mean \metric{} by $0.1390$ over P (95\% CI $[0.1215,0.1570]$). On H the estimated change was $-0.0115$ (95\% CI $[-0.0247,0.0016]$). The paired difference $D=0.1505$ (95\% CI $[0.1301,0.1707]$) supports our hypothesis (Fig.~\ref{fig:paired}). H retained a 0.0961 advantage in absolute score after reranking (Table~\ref{tab:main}).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize]
+% One scale for all five differences, from -0.05 to +0.20.
+\foreach \x/\lab in {-0.05/{-.05},0/0,0.05/{.05},0.10/{.10},0.15/{.15},0.20/{.20}}{
+  \draw[black!25,line width=.3pt] ({113+450*\x},8)--({113+450*\x},87);
+  \node[anchor=north,inner sep=1pt] at ({113+450*\x},6) {$\lab$};}
+\draw[black,line width=.55pt] (113,8)--(113,87);
+\def\statrow#1#2#3#4#5#6{%
+  \node[anchor=west,inner sep=0pt] at (0,#1) {#2};
+  \draw[line width=1.0pt] ({113+450*#3},#1)--({113+450*#5},#1);
+  \draw[line width=.6pt] ({113+450*#3},#1-2.6)--({113+450*#3},#1+2.6);
+  \draw[line width=.6pt] ({113+450*#5},#1-2.6)--({113+450*#5},#1+2.6);
+  \fill ({113+450*#4},#1) circle (2.1pt);
+  \node[anchor=east,inner sep=0pt] at (248,#1) {#6};}
+\statrow{80}{\textbf{Difference $D$}}{.13010}{.15047}{.17072}{$\mathbf{+0.1505}$}
+\statrow{64}{P, repair $-$ initial}{.12151}{.13896}{.15695}{$+0.1390$}
+\statrow{48}{H, repair $-$ initial}{-.02470}{-.01151}{.00156}{$-0.0115$}
+\statrow{32}{P, repair $-$ strict}{.04448}{.05729}{.07050}{$+0.0573$}
+\statrow{16}{H, repair $-$ strict}{-.00281}{.00039}{.00366}{$+0.0004$}
+\end{tikzpicture}
+\caption{Paired changes in \metric{} for the 433 buyers. Points show means, bars show 95\% bootstrap intervals, and the vertical black line marks zero. The top row subtracts the gain on H from the gain on P.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Output Ablation and Baselines}
+With Strict, the difference in gains was $0.0936$ (95\% CI $[0.0750,0.1120]$). Switching to Repair added $0.0573$ on P, accounting for 41\% of the total gain, and $0.0004$ on H. On P, Strict exceeded BPR-MF by just $0.0038$ ($[-0.0160,0.0233]$).
+
+Strict rejected 196 responses on P (144 out-of-pool identifiers and 52 duplicates) and 55 on H (16 out-of-pool identifiers and 39 duplicates). We counted the first error per rejection. Repair filled gaps in 196 lists on P and 57 on H. Recency outscored Repair by 0.1214 on P and 0.0542 on H. Among the 237 valid Strict responses on P, Repair left every one unchanged. Among the 378 valid Strict responses on H, Repair changed exactly two: one improved or tied, one degraded (\S\ref{sec:failures}). Repair's measured gain over Strict is therefore almost entirely fallback recovery, not revision of already-valid output.
+
+Across all 785 assets, popularity scored 0.216381, content filtering 0.191892, TF-IDF on original text 0.349868 and a Qwen-based text encoder 0.353697. Two further baselines, Latest Buy and Latest Buy or Sell, order assets by the most recent event of the specified type and fill remaining positions by popularity (Table~\ref{tab:hybrid}). Both use the full transaction history and can return assets outside the 50 candidates.
+
+\begin{table}[!t]
+\caption{Paired Gains of the Selected Hybrid on 433 Buyers}
+\label{tab:hybrid}
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Comparator & Mean & Gain & 95\% CI for gain & $p_{\rm Holm}$\\
+\midrule
+Recency & 0.505654 & $+0.0016$ & $[-0.0095,0.0129]$ & $0.780$\\
+Qwen Strict & 0.451059 & $+0.0562$ & $[0.0454,0.0670]$ & $<0.001$\\
+Initial H & 0.462952 & $+0.0443$ & $[0.0303,0.0582]$ & $<0.001$\\
+BPR-MF & 0.296913 & $+0.2103$ & $[0.1853,0.2348]$ & $<0.001$\\
+\midrule
+Latest Buy & 0.501732 & $+0.0055$ & $[-0.0065,0.0175]$ & $0.739$\\
+Latest Buy or Sell & 0.487530 & $+0.0197$ & $[0.0057,0.0337]$ & $0.017$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Mean is the comparator's \metric{}. Gain is the hybrid score minus that mean, computed before rounding. The first four methods use H and the last two rank all 785 assets. Only the $p$-values are adjusted.}
+\end{table}
+
+\subsection{Hybrid Ranking and Component Ablations}
+On the 433 buyers the hybrid scored 0.507261 (95\% CI $[0.4809,0.5333]$). Adding Recency to Strict improved the mean by 0.056202 ($p_{\rm Holm}<0.001$). Adding Strict to Recency yielded only $+0.001608$ (95\% CI $[-0.009530,0.012941]$, $p_{\rm Holm}=0.780$). This comparison includes all 55 Strict fallbacks. Relative to Recency, the hybrid improved the score for 170 buyers, tied for 82 and lowered it for 181. More buyers were harmed than helped. The mean improvement among the 170 gainers was $+0.1040$ and the mean reduction among the 181 losers was $-0.0939$, so the positive mean rests on the size of the gains rather than their frequency (Fig.~\ref{fig:winloss}). No buyer moved by more than 0.46 in either direction.
+
+A no-Qwen fusion control -- Recency combined with H's own unranked order at the same $w=0.5$, with no model call -- scores 0.512733, above both Recency alone and the real hybrid. The real hybrid's gain over this control is $-0.0055$ (95\% CI $[-0.0138,0.0027]$), and the control's own gain over Recency alone is $+0.0071$ (95\% CI $[-0.0055,0.0200]$): the data are compatible with Qwen contributing nothing beyond the fusion rule itself on this pool. This control was not part of the June selection and is exploratory, like the hybrid it tests. The same asymmetry between P and H already appears without any language model: Recency alone gains $0.2604$ (95\% CI $[0.2349,0.2860]$) over the initial order on P but only $0.0427$ (95\% CI $[0.0242,0.0611]$) on H, a difference of $0.2177$ (95\% CI $[0.1932,0.2421]$) comparable in size to Qwen's own $0.1505$. Part of the primary contrast therefore reflects how the two initial orders interact with any reranker, not a property unique to language models.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize]
+% Counts 18/163/82/157/13 scaled by 70/163 pt per buyer.
+\fill[black!55] (0,0) rectangle (30,7.7);
+\node[anchor=south,inner sep=1.5pt,font=\scriptsize] at (15,7.7) {18};
+\fill[black!55] (34,0) rectangle (64,70.0);
+\node[anchor=south,inner sep=1.5pt,font=\scriptsize] at (49,70.0) {163};
+\fill[black!25] (68,0) rectangle (98,35.2);
+\node[anchor=south,inner sep=1.5pt,font=\scriptsize] at (83,35.2) {82};
+\fill[black] (102,0) rectangle (132,67.4);
+\node[anchor=south,inner sep=1.5pt,font=\scriptsize] at (117,67.4) {157};
+\fill[black] (136,0) rectangle (166,5.6);
+\node[anchor=south,inner sep=1.5pt,font=\scriptsize] at (151,5.6) {13};
+\draw[black,line width=.5pt] (-2,0)--(170,0);
+\foreach \x/\lab in {15/{$[-.5,-.25)$},49/{$[-.25,0)$},83/{$0$},117/{$(0,.25]$},151/{$(.25,.5]$}}{
+  \node[inner sep=2.5pt,font=\scriptsize,rotate=35,anchor=north east] at (\x,-1) {\lab};}
+\node[anchor=west,inner sep=2pt,font=\scriptsize] at (178,60) {worse};
+\node[anchor=west,inner sep=2pt,font=\scriptsize] at (178,45) {unchanged};
+\node[anchor=west,inner sep=2pt,font=\scriptsize] at (178,30) {better};
+\fill[black!55] (172,57) rectangle (177,63);
+\fill[black!25] (172,42) rectangle (177,48);
+\fill[black] (172,27) rectangle (177,33);
+\end{tikzpicture}
+\caption{Distribution of per-buyer changes in \metric{} from adding Qwen to Recency, over all 433 buyers. Bars give counts; the central bar holds buyers whose top ten did not change in score.}
+\label{fig:winloss}
+\end{figure}
+
+
+The hybrid significantly outscored the initial H ranking, BPR-MF and Latest Buy or Sell. Its advantage over Latest Buy, the strongest classical baseline in this cohort, was inconclusive (Table~\ref{tab:hybrid}). All six tests are exploratory. Failure to detect a gain does not establish equivalence.
+
+\subsection{Reachable Targets and Repeat Purchases}
+Of 2,374 distinct user--asset target pairs, 1,638 (69.0\%) involved a previously purchased asset. For a pool $C_u$, the best achievable score is $W(|T_u\cap C_u|)/W(|T_u|)$. This oracle places reachable targets first and uses future labels only for diagnosis.
+
+\begin{table}[!t]
+\caption{Coverage and Qwen Repair Versus the Initial Order}
+\label{tab:coverage}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Diagnostic & P & H\\
+\midrule
+Reachable pairs out of 2,374 & 1,665 (70.1\%) & 1,963 (82.7\%)\\
+Users with no reachable target & 11 & 1\\
+Mean oracle \metric{} & 0.8151 & 0.8904\\
+Wins / ties / losses vs.\ initial & 295 / 79 / 59 & 138 / 131 / 164\\
+\midrule
+Gain from repeat purchases & $+0.1510$ & $-0.0111$\\
+Gain from new purchases & $-0.0120$ & $-0.0004$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We split the numerator in~\eqref{eq:ndcg} into repeat and first-time purchases, retaining the full denominator for both terms (Table~\ref{tab:coverage}). On P, gains on repeat purchases ($+0.1510$) offset a loss on first-time purchases ($-0.0120$). H placed 298 more targets within reach than P. Qwen showed no clear improvement over the initial ranking of these candidates.
+
+\begin{table}[!t]
+\caption{Qwen Repair Versus BPR-MF for 16 Sparse Histories}
+\label{tab:sparse}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrc@{}}
+\toprule
+Pool & Initial & BPR-MF & Repair & Difference & 95\% interval\\
+\midrule
+P & 0.0932 & 0.2863 & 0.1040 & $-0.1823$ & $[-0.3828,0.0280]$\\
+H & 0.2237 & 0.2915 & 0.1264 & $-0.1651$ & $[-0.3267,-0.0335]$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Difference is repair minus BPR-MF in mean \metric{}. The bootstrap resamples only these 16 users, preserving their paired scores.}
+\end{table}
+
+\subsection{Buyers With Sparse Histories}
+Our initial question concerned buyers with one to three prior purchases. Only five such buyers made an eligible purchase in June and 16 qualified for the evaluation cohort. For these 16, Qwen with repair trailed BPR-MF in both pools (Table~\ref{tab:sparse}). The interval for P includes zero. The H interval is negative but wide. Both comparisons are exploratory.
+
+\subsection{Runtime}
+Across five candidate pools, the baseline experiments took 4.28\,s for preprocessing, 6.03\,s for BPR-MF training and 1.27\,s for ranking and validation. The H run included 431 new generations and two cached responses; the P run included 420 new generations, two cached responses, and 11 buyers already completed before an interrupted earlier attempt. Generation alone took 5,391\,s on P and 9,700\,s on H. The H run took 9,745\,s with precomputed candidates and a loaded model. The P run resumed after 11 buyers. Fusion reused the rankings without additional training or inference. We did not measure end-to-end hybrid latency.
+
+\subsection{Reproducibility}
+\label{sec:repro}
+The two candidate policies were generated on separate Apple-silicon machines using the same model revision, precision, decoding settings and candidate file, with the candidate file bound to the controls run by its SHA-256 digest. Replaying the frozen hybrid from either set of recorded responses reproduces the same ranking for every buyer and a mean \metric{} of 0.5072612505458484, identical in all recorded digits. The per-response files differ only in recorded timings, so greedy decoding reproduced across hardware in this configuration. Rebuilding the Recency component additionally recomputes each prompt from pre-cutoff data and compares it with the stored prompt digest, which ensures that the diagnostic ranks the exact input the model received.
+
+\section{Discussion}
+\subsection{Failure Cases}
+\label{sec:failures}
+After fixing the predictions, we selected the first example of each failure type in the predetermined order of buyers. Candidate numbers denote positions in the original list.
+
+\lead{Retrieval failure.}For one buyer, H contained none of the four future purchases. Even an optimal reranker would score zero. Both components of the hybrid share this limitation.
+
+\lead{Reranking failure.}Another H list contained three of four targets at positions 8, 18 and 20. Qwen selected positions 1--7, 13, 14 and 15. Both output policies lost the only top-ten hit, reducing \metric{} from $w_8/W(4)=0.1232$ to zero.
+
+\lead{Parsing errors.}On P, a single out-of-pool identifier triggered fallback. Repair retained candidate 14 at rank 2, raising the score from 0.4939 to 0.9829. Conversely, Repair missed a valid 12-digit code in two H responses. In the first, completion moved a target from rank 4 to 10, reducing the score from 0.8529 to 0.8070. Strict preserved both valid responses.
+
+\begin{table}[!t]
+\caption{Fusion Loses All Hits Despite a Valid Qwen Response}
+\label{tab:trace}
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l*{10}{r}r@{}}
+\toprule
+Method & \multicolumn{10}{c}{Original positions in returned order} & \metric{}\\
+\midrule
+Recency & 42&44&14&36&39&2&\hit{24}&8&33&32 & 0.0843\\
+Strict & 1&2&4&7&8&16&5&6&\hit{22}&\hit{24} & 0.1493\\
+Hybrid & 2&1&42&8&44&4&14&7&36&39 & 0.0000\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Bold marks hits. Of eight future purchases, only candidates 3, 22 and 24 were reachable. Neither component retrieved 3 in its top ten.}
+\end{table}
+
+\balance
+\lead{Fusion failure.}Table~\ref{tab:trace} shows a valid Qwen response for which fusion removed a Recency hit and reduced the score. Both rankings included target 24. Its ranks 7 and 10 gave it $(4+1)/2=2.5$ points. Candidate 39 appeared only at rank 5 in Recency but earned $6/2=3$ points, enough for the final slot. Target 22 earned one point. The hybrid missed every target despite hits in both component rankings.
+
+\subsection{Limitations}
+Selection on future purchase activity restricts the results to active buyers. The two candidate policies vary both membership and presentation order, so the observed difference cannot isolate position effects. BPR-MF and Qwen also use different features. We measure purchase relevance, which provides no evidence about investment suitability or returns.
+
+The intervals reflect variation across buyers within one time window and one set of model responses. Holm's adjustment covers six hybrid comparisons. It does not account for development selection or the earlier inspection of evaluation results that motivated fusion.
+
+\section{Conclusion}
+Qwen improved the popularity ranking mainly by promoting assets that customers bought again. When the initial ranking already prioritized frequent purchases, the estimated gain was close to zero. This distinction matters because the history-first policy achieved the higher absolute score after reranking.
+
+The equal-weight hybrid selected on June data achieved the highest observed mean among the methods in Table III, but a no-Qwen control that fuses Recency with the unranked order instead scored higher still, and the hybrid's advantage over that control, and over purchase recency alone, was small and statistically inconclusive both times. Part of the headline P-versus-H asymmetry already appears from Recency alone, without any language model. A prospective comparison across later time windows, and against the no-Qwen control, could establish whether any advantage from adding Qwen persists and warrants its additional inference cost.
+
+\section*{Author Contributions}
+Alina Raimova evaluated the alias and encoder variants, implemented the baselines for the evaluation cohort, verified the paired analysis and evaluated rank fusion. Arman Malkhasyan implemented the candidate selection policies, BPR-MF, output repair, Qwen inference and the paired comparison.
+
+\section*{AI Usage Disclosure}
+The authors used OpenAI Codex for literature search, statistical analysis, programming, writing and typesetting. We independently recomputed the ranking metrics and verified the hybrid rankings against both component lists.
+
+\section*{AI Review}
+This paper was reviewed by paperreview.ai (Stanford ML Group); the review is
+available at \url{https://paperreview.ai/review?token=jjFv8lwpjPoiDYtaX45sCG0ZoJ5RIezK3wVRYHM-kTw}.
+
+\begin{thebibliography}{9}
+
+\bibitem{far} J. Sanz-Cruzado, N. Droukas, and R. McCreadie,
+\href{https://arxiv.org/abs/2407.08692}{\textquotedblleft FAR-Trans: An Investment Dataset for Financial Asset Recommendation,\textquotedblright{}}
+in \emph{IJCAI Workshop on Recommender Systems in Finance}, 2024.
+\bibitem{unno} R. Unno, K. Sakurai, K. Watanabe, K. Maeda, T. Ogawa, and M. Haseyama,
+\href{https://arxiv.org/abs/2611.05952}{\textquotedblleft One Basket, Many Experts: Decorrelated Re-ranking for Financial Asset Recommendation,\textquotedblright{}}
+\emph{arXiv:2611.05952}, 2026.
+\bibitem{li} M. Li, S. Jullien, M. Ariannezhad, and M. de Rijke,
+\href{https://doi.org/10.1145/3587153}{\textquotedblleft A Next Basket Recommendation Reality Check,\textquotedblright{}}
+\emph{ACM Transactions on Information Systems}, vol.~41, no.~4, art.~116, 2023.
+\bibitem{hou} Y. Hou, J. Zhang, Z. Lin, H. Lu, R. Xie, J. McAuley, and W. X. Zhao,
+\href{https://doi.org/10.1007/978-3-031-56060-6_24}{\textquotedblleft Large Language Models are Zero-Shot Rankers for Recommender Systems,\textquotedblright{}}
+in \emph{Proc. ECIR}, 2024, pp.~364--381.
+\bibitem{wang} Z. Wang, \href{https://arxiv.org/abs/2609.27953}{\textquotedblleft The Recall Ceiling of LLM Recommendation Reranking,\textquotedblright{}}
+\emph{arXiv:2609.27953}, 2026.
+\bibitem{borda} C. Dwork, R. Kumar, M. Naor, and D. Sivakumar,
+\href{https://doi.org/10.1145/371920.372165}{\textquotedblleft Rank aggregation methods for the Web,\textquotedblright{}}
+in \emph{Proc. WWW}, 2001, pp.~613--622.
+\bibitem{bpr} S. Rendle, C. Freudenthaler, Z. Gantner, and L. Schmidt-Thieme,
+\href{https://proceedings.mlr.press/r7/rendle09a.html}{\textquotedblleft BPR: Bayesian Personalized Ranking from Implicit Feedback,\textquotedblright{}}
+in \emph{Proc. UAI}, 2009, pp.~460--469.
+\bibitem{qwen} A. Yang et al., \href{https://arxiv.org/abs/2505.09388}{\textquotedblleft Qwen3 Technical Report,\textquotedblright{}}
+\emph{arXiv:2505.09388}, 2025.
+\bibitem{holm} S. Holm, \href{https://www.jstor.org/stable/4615733}{\textquotedblleft A simple sequentially rejective multiple test procedure,\textquotedblright{}}
+\emph{Scandinavian Journal of Statistics}, vol.~6, no.~2, pp.~65--70, 1979.
+\end{thebibliography}
+\end{document}
