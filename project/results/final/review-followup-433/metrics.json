@@ -1,0 +1,55 @@
+{
+  "users": 433,
+  "recency_gain_over_initial": {
+    "pop": {
+      "recency_mean": 0.4767853430575281,
+      "initial_mean": 0.21638089490466908,
+      "mean": 0.26040444815285907,
+      "ci_low": 0.23493478651815725,
+      "ci_high": 0.28600482227347646
+    },
+    "own_freq_then_pop": {
+      "recency_mean": 0.5056537137634871,
+      "initial_mean": 0.4629524247220538,
+      "mean": 0.04270128904143331,
+      "ci_low": 0.024232377525938573,
+      "ci_high": 0.06111030182439263
+    },
+    "pop_minus_own_contrast": {
+      "mean": 0.2177031591114258,
+      "ci_low": 0.19317998539517797,
+      "ci_high": 0.24212203069529592
+    }
+  },
+  "fusion_control_no_qwen": {
+    "weight": 50,
+    "pool": "own_freq_then_pop",
+    "no_qwen_fusion_mean": 0.5127331948397567,
+    "real_hybrid_mean": 0.5072612505458484,
+    "recency_alone_mean": 0.5056537137634871,
+    "qwen_contribution_over_no_qwen_fusion": {
+      "mean": -0.005471944293908308,
+      "ci_low": -0.013752623373939565,
+      "ci_high": 0.0027158735362050783
+    },
+    "no_qwen_fusion_over_recency_alone": {
+      "mean": 0.007079481076269493,
+      "ci_low": -0.005546154145341423,
+      "ci_high": 0.019999611680098586
+    }
+  },
+  "repair_validity_breakdown": {
+    "pop": {
+      "recovered_from_fallback": 196,
+      "valid_unchanged": 237,
+      "valid_changed_improved_or_tied": 0,
+      "valid_changed_degraded": 0
+    },
+    "own_freq_then_pop": {
+      "recovered_from_fallback": 55,
+      "valid_unchanged": 376,
+      "valid_changed_improved_or_tied": 1,
+      "valid_changed_degraded": 1
+    }
+  }
+}
